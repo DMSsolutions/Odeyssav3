@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OdysseyIA - Espace Collaboratif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f3f4f6;
+      min-height: 100vh;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+    .navbar {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .navbar-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: white;
+      text-decoration: none;
+    }
+    .logo span {
+      background: linear-gradient(45deg, #60a5fa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+    .page-header {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      margin-bottom: 2rem;
+    }
+    .page-header h1 {
+      font-size: 2.5rem;
+      color: #1f2937;
+      margin-bottom: 0.5rem;
+    }
+    .page-header p {
+      color: #6b7280;
+      font-size: 1.1rem;
+    }
+    .collab-grid {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 2rem;
+    }
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .create-collab {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+    }
+    .create-collab:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(59, 130, 246, 0.4);
+    }
+    .create-collab h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .create-collab p {
+      opacity: 0.9;
+    }
+    .collab-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+    }
+    .collab-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .collab-header {
+      position: relative;
+      height: 150px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      padding: 1.5rem;
+      color: white;
+    }
+    .collab-header h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .collab-header p {
+      opacity: 0.9;
+    }
+    .collab-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(255,255,255,0.2);
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+    }
+    .collab-body {
+      padding: 1.5rem;
+    }
+    .members-preview {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .member-avatar {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-right: -10px;
+      border: 2px solid white;
+    }
+    .member-count {
+      margin-left: 1rem;
+      color: #6b7280;
+      font-size: 0.875rem;
+    }
+    .collab-stats {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1f2937;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+    .collab-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      text-decoration: none;
+      display: inline-block;
+      flex: 1;
+      text-align: center;
+    }
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #2563eb;
+    }
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #4b5563;
+    }
+    .btn-secondary:hover {
+      background: #d1d5db;
+    }
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .sidebar-section {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+    .sidebar-section h3 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      color: #1f2937;
+    }
+    .activity-item {
+      display: flex;
+      align-items: start;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .activity-item:last-child {
+      border-bottom: none;
+    }
+    .activity-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 1rem;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .activity-icon.vote { background: #dbeafe; color: #3b82f6; }
+    .activity-icon.comment { background: #d1fae5; color: #10b981; }
+    .activity-icon.join { background: #ede9fe; color: #8b5cf6; }
+    .activity-details {
+      flex: 1;
+    }
+    .activity-title {
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+      font-size: 0.875rem;
+    }
+    .activity-time {
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+    .invitation-form {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .invitation-form input {
+      flex: 1;
+      padding: 0.5rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.875rem;
+    }
+    .invitation-form button {
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal.active {
+      display: flex;
+    }
+    .modal-content {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 600px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .modal-header h3 {
+      font-size: 1.5rem;
+      color: #1f2937;
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: #6b7280;
+      cursor: pointer;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #374151;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .date-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 1024px) {
+      .collab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .page-header h1 {
+        font-size: 2rem;
+      }
+      .collab-stats {
+        font-size: 0.875rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-content">
+      <div class="logo">Odyssey<span>IA</span></div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="accueil.html">Accueil</a></li>
+          <li><a href="recommandations.html">Recommandations</a></li>
+          <li><a href="reservation.html">Réservation</a></li>
+          <li><a href="ia.html">IA Voyage</a></li>
+          <li><a href="quiz.html">🎮 Quiz</a></li>
+          <li><a href="collaboration.html" class="active">Collaboration</a></li>
+          <li><a href="profil.html">Profil</a></li>
+          <li><a href="admin.html" id="adminLink" style="display: none;">Admin</a></li>
+          <li><a href="#" onclick="logout()">Déconnexion</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-header">
+      <h1>Espace Collaboratif</h1>
+      <p>Planifiez vos voyages en groupe, votez pour vos destinations préférées et partagez vos idées</p>
+    </div>
+
+    <div class="collab-grid">
+      <div class="main-content">
+        <div class="create-collab" onclick="openModal('createCollab')">
+          <h3>+ Créer une nouvelle collaboration</h3>
+          <p>Invitez vos amis et commencez à planifier votre prochain voyage ensemble</p>
+        </div>
+
+        <div class="collab-card">
+          <div class="collab-header">
+            <span class="collab-badge">Actif</span>
+            <h3>Voyage Japon 2025</h3>
+            <p>Tokyo, Kyoto, Osaka - Avril 2025</p>
+          </div>
+          <div class="collab-body">
+            <div class="members-preview">
+              <div class="member-avatar">JD</div>
+              <div class="member-avatar">ML</div>
+              <div class="member-avatar">PB</div>
+              <div class="member-avatar">+2</div>
+              <span class="member-count">5 participants</span>
+            </div>
+            <div class="collab-stats">
+              <div class="stat-item">
+                <div class="stat-value">12</div>
+                <div class="stat-label">Propositions</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">34</div>
+                <div class="stat-label">Votes</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">8</div>
+                <div class="stat-label">Jours restants</div>
+              </div>
+            </div>
+            <div class="collab-actions">
+              <button class="btn btn-primary" onclick="enterCollab('1')">Accéder</button>
+              <button class="btn btn-secondary" onclick="viewDetails('1')">Détails</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="collab-card">
+          <div class="collab-header" style="background: linear-gradient(135deg, #10b981, #059669);">
+            <span class="collab-badge">Vote en cours</span>
+            <h3>Weekend Barcelone</h3>
+            <p>City break - Mars 2025</p>
+          </div>
+          <div class="collab-body">
+            <div class="members-preview">
+              <div class="member-avatar">AS</div>
+              <div class="member-avatar">TB</div>
+              <div class="member-avatar">LC</div>
+              <span class="member-count">3 participants</span>
+            </div>
+            <div class="collab-stats">
+              <div class="stat-item">
+                <div class="stat-value">6</div>
+                <div class="stat-label">Propositions</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">15</div>
+                <div class="stat-label">Votes</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">3</div>
+                <div class="stat-label">Jours restants</div>
+              </div>
+            </div>
+            <div class="collab-actions">
+              <button class="btn btn-primary" onclick="enterCollab('2')">Accéder</button>
+              <button class="btn btn-secondary" onclick="viewDetails('2')">Détails</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="collab-card">
+          <div class="collab-header" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+            <span class="collab-badge">Planification</span>
+            <h3>Road Trip USA</h3>
+            <p>Côte Ouest - Été 2025</p>
+          </div>
+          <div class="collab-body">
+            <div class="members-preview">
+              <div class="member-avatar">RM</div>
+              <div class="member-avatar">NP</div>
+              <div class="member-avatar">DG</div>
+              <div class="member-avatar">VH</div>
+              <span class="member-count">4 participants</span>
+            </div>
+            <div class="collab-stats">
+              <div class="stat-item">
+                <div class="stat-value">18</div>
+                <div class="stat-label">Propositions</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">42</div>
+                <div class="stat-label">Votes</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">45</div>
+                <div class="stat-label">Jours restants</div>
+              </div>
+            </div>
+            <div class="collab-actions">
+              <button class="btn btn-primary" onclick="enterCollab('3')">Accéder</button>
+              <button class="btn btn-secondary" onclick="viewDetails('3')">Détails</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar">
+        <div class="sidebar-section">
+          <h3>Activité récente</h3>
+          <div class="activity-item">
+            <div class="activity-icon vote">📊</div>
+            <div class="activity-details">
+              <div class="activity-title">Marie a voté pour "Kyoto Temple Tour"</div>
+              <div class="activity-time">Il y a 2 heures - Voyage Japon</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon comment">💬</div>
+            <div class="activity-details">
+              <div class="activity-title">Pierre a commenté sur "Hôtel Barcelona"</div>
+              <div class="activity-time">Il y a 5 heures - Weekend Barcelone</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon join">👋</div>
+            <div class="activity-details">
+              <div class="activity-title">Sophie a rejoint "Road Trip USA"</div>
+              <div class="activity-time">Il y a 1 jour</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon vote">📊</div>
+            <div class="activity-details">
+              <div class="activity-title">3 nouveaux votes sur "Vol Paris-Tokyo"</div>
+              <div class="activity-time">Il y a 2 jours - Voyage Japon</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3>Invitations en attente</h3>
+          <div style="padding: 1rem 0; text-align: center; color: #6b7280;">
+            Aucune invitation en attente
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3>Inviter des amis</h3>
+          <p style="font-size: 0.875rem; color: #6b7280; margin-bottom: 1rem;">
+            Partagez OdysseyIA avec vos amis pour planifier ensemble
+          </p>
+          <form class="invitation-form">
+            <input type="email" placeholder="Email de votre ami">
+            <button type="submit" class="btn btn-primary">Inviter</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Création de Collaboration -->
+  <div id="collabModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Créer une nouvelle collaboration</h3>
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+      <form id="collabForm">
+        <div class="form-group">
+          <label for="collabName">Nom du voyage</label>
+          <input type="text" id="collabName" placeholder="Ex: Voyage Japon 2025" required>
+        </div>
+        <div class="form-group">
+          <label for="collabDesc">Description</label>
+          <textarea id="collabDesc" rows="3" placeholder="Décrivez votre projet de voyage..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="collabDestination">Destination principale</label>
+          <input type="text" id="collabDestination" placeholder="Ex: Tokyo, Japon" required>
+        </div>
+        <div class="date-inputs">
+          <div class="form-group">
+            <label for="collabStart">Date de début</label>
+            <input type="date" id="collabStart" required>
+          </div>
+          <div class="form-group">
+            <label for="collabEnd">Date de fin</label>
+            <input type="date" id="collabEnd" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="collabBudget">Budget estimé par personne</label>
+          <select id="collabBudget">
+            <option value="">Sélectionner un budget</option>
+            <option value="500">Moins de 500€</option>
+            <option value="1000">500€ - 1000€</option>
+            <option value="2000">1000€ - 2000€</option>
+            <option value="3000">2000€ - 3000€</option>
+            <option value="5000">Plus de 3000€</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="collabParticipants">Emails des participants (séparés par des virgules)</label>
+          <textarea id="collabParticipants" rows="2" placeholder="ami1@email.com, ami2@email.com"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal()">Annuler</button>
+          <button type="submit" class="btn btn-primary">Créer la collaboration</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Vérification de connexion
+    document.addEventListener('DOMContentLoaded', function() {
+      if (localStorage.getItem('isLoggedIn') !== 'true') {
+        window.location.href = 'index.html?redirect=collaboration.html';
+      }
+      
+      // Afficher le lien admin si nécessaire
+      const userRole = localStorage.getItem('userRole');
+      if (userRole === 'admin') {
+        const adminLink = document.getElementById('adminLink');
+        if (adminLink) adminLink.style.display = 'block';
+      }
+    });
+
+    // Gestion du modal
+    function openModal(type) {
+      document.getElementById('collabModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('collabModal').classList.remove('active');
+    }
+
+    // Fermer le modal en cliquant à l'extérieur
+    window.onclick = function(event) {
+      const modal = document.getElementById('collabModal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+
+    // Gestion du formulaire
+    document.getElementById('collabForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const collabData = {
+        name: document.getElementById('collabName').value,
+        description: document.getElementById('collabDesc').value,
+        destination: document.getElementById('collabDestination').value,
+        startDate: document.getElementById('collabStart').value,
+        endDate: document.getElementById('collabEnd').value,
+        budget: document.getElementById('collabBudget').value,
+        participants: document.getElementById('collabParticipants').value
+      };
+      
+      console.log('Nouvelle collaboration:', collabData);
+      alert('Collaboration créée avec succès! Les invitations ont été envoyées.');
+      
+      closeModal();
+      // Ici, vous pouvez ajouter le code pour envoyer les données au serveur
+    });
+
+    // Fonctions pour les actions
+    function enterCollab(id) {
+      // Redirection vers la page détaillée de la collaboration
+      window.location.href = `collaboration-detail.html?id=${id}`;
+    }
+
+    function viewDetails(id) {
+      alert(`Affichage des détails de la collaboration ${id}`);
+    }
+
+    function logout() {
+      if (confirm('Êtes-vous sûr de vouloir vous déconnecter?')) {
+        localStorage.removeItem('isLoggedIn');
+        localStorage.removeItem('userEmail');
+        localStorage.removeItem('userRole');
+        window.location.href = 'index.html';
+      }
+    }
+
+    // Gestion des invitations
+    document.querySelector('.invitation-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = e.target.querySelector('input').value;
+      if (email) {
+        alert(`Invitation envoyée à ${email}`);
+        e.target.querySelector('input').value = '';
+      }
+    });
+  </script>
+</body>
+</html>

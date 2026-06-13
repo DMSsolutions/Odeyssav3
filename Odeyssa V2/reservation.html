@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OdysseyIA - Réservation</title>
+  <script src="js/auth-check.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: #333;
+    }
+    .navbar {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: white;
+      text-decoration: none;
+    }
+    .logo span {
+      background: linear-gradient(45deg, #60a5fa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+    .reservation-container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+    .reservation-header {
+      background: linear-gradient(135deg, #2a7f8e 0%, #1d5c66 100%);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+    .reservation-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      font-weight: 800;
+    }
+    .form-steps {
+      display: flex;
+      justify-content: center;
+      margin: 2rem 0;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.5rem;
+      border-radius: 25px;
+      background: #f1f5f9;
+      color: #64748b;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .step.active {
+      background: linear-gradient(135deg, #2a7f8e, #1d5c66);
+      color: white;
+      transform: scale(1.05);
+    }
+    .step.completed {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+    }
+    .form-section {
+      display: none;
+      padding: 2rem;
+    }
+    .form-section.active { display: block; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .form-group { display: flex; flex-direction: column; }
+    .form-group label {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #374151;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 0.8rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: #2a7f8e;
+      box-shadow: 0 0 0 3px rgba(42, 127, 142, 0.1);
+    }
+    .btn {
+      padding: 0.8rem 2rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #2a7f8e, #1d5c66);
+      color: white;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(42, 127, 142, 0.3);
+    }
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #64748b;
+      border: 2px solid #e5e7eb;
+    }
+    .travel-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .option-card {
+      background: white;
+      border: 2px solid #e5e7eb;
+      border-radius: 15px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .option-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      border-color: #2a7f8e;
+    }
+    .option-card.selected {
+      border-color: #2a7f8e;
+      box-shadow: 0 0 0 3px rgba(42, 127, 142, 0.1);
+    }
+    .option-card img { width: 100%; height: 180px; object-fit: cover; }
+    .option-content { padding: 1.5rem; }
+    .option-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 0.5rem;
+    }
+    .option-price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #2a7f8e;
+      margin-bottom: 1rem;
+    }
+    .option-features { list-style: none; margin-bottom: 1rem; }
+    .option-features li {
+      padding: 0.3rem 0;
+      color: #6b7280;
+      position: relative;
+      padding-left: 1.2rem;
+    }
+    .option-features li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #10b981;
+      font-weight: bold;
+    }
+    .form-navigation {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2rem;
+      padding: 2rem;
+      border-top: 1px solid #e5e7eb;
+    }
+    .summary-section {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 2rem;
+      margin: 2rem 0;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+    .summary-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      border-left: 4px solid #2a7f8e;
+    }
+    .loader {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+      font-size: 1.2rem;
+      color: #2a7f8e;
+    }
+    .confirmation-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(5px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+    }
+    @media (max-width: 768px) {
+      .form-steps { flex-direction: column; align-items: center; }
+      .form-navigation { flex-direction: column; gap: 1rem; }
+      .travel-options { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-content">
+      <a href="accueil.html" class="logo">Odyssey<span>IA</span></a>
+      <ul class="nav-links">
+        <li><a href="accueil.html">Accueil</a></li>
+        <li><a href="recommandations.html">Recommandations</a></li>
+        <li><a href="reservation.html" class="active">Réservation</a></li>
+        <li><a href="ia.html">IA Voyage</a></li>
+        <li><a href="quiz.html">🎮 Quiz</a></li>
+        <li><a href="collaboration.html">Collaboration</a></li>
+        <li><a href="profil.html">Profil</a></li>
+        <li><a href="admin.html" id="adminLink" style="display: none;">Admin</a></li>
+        <li><a href="#" onclick="logout()" id="logoutLink" style="display: none;">Déconnexion</a></li>
+      </ul>
+      </div>
+    </nav>
+   
+    <div class="container">
+      <div class="reservation-container">
+        <div class="reservation-header">
+          <h1>✈️ Réservation Intelligente</h1>
+          <p>Planifiez votre voyage parfait en quelques étapes simples</p>
+        </div>
+   
+        <div class="form-steps">
+          <div class="step active" data-step="1">
+            <span>1</span><span>Destination</span>
+          </div>
+          <div class="step" data-step="2">
+            <span>2</span><span>Options</span>
+          </div>
+          <div class="step" data-step="3">
+            <span>3</span><span>Détails</span>
+          </div>
+          <div class="step" data-step="4">
+            <span>4</span><span>Confirmation</span>
+          </div>
+        </div>
+   
+        <form id="reservationForm">
+          <!-- Étape 1 -->
+          <div class="form-section active" data-section="1">
+            <h2>🌍 Où souhaitez-vous voyager ?</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="destination">Destination</label>
+                <select id="destination" required>
+                  <option value="">Choisissez une destination</option>
+                  <option value="dakar">Dakar, Sénégal</option>
+                  <option value="lisbonne">Lisbonne, Portugal</option>
+                  <option value="tokyo">Tokyo, Japon</option>
+                  <option value="kyoto">Kyoto, Japon</option>
+                  <option value="reykjavik">Reykjavik, Islande</option>
+                  <option value="barcelone">Barcelone, Espagne</option>
+                  <option value="rome">Rome, Italie</option>
+                  <option value="santorini">Santorini, Grèce</option>
+                  <option value="bali">Bali, Indonésie</option>
+                  <option value="newyork">New York, USA</option>
+                  <option value="marrakech">Marrakech, Maroc</option>
+                  <option value="zanzibar">Zanzibar, Tanzanie</option>
+                  <option value="quebec">Québec, Canada</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="departureDate">Date de départ</label>
+                <input type="date" id="departureDate" required>
+              </div>
+              <div class="form-group">
+                <label for="returnDate">Date de retour</label>
+                <input type="date" id="returnDate" required>
+              </div>
+              <div class="form-group">
+                <label for="travelers">Nombre de voyageurs</label>
+                <select id="travelers" required>
+                  <option value="1">1 personne</option>
+                  <option value="2">2 personnes</option>
+                  <option value="3">3 personnes</option>
+                  <option value="4">4 personnes</option>
+                </select>
+              </div>
+            </div>
+          </div>
+   
+          <!-- Étape 2 -->
+          <div class="form-section" data-section="2">
+            <h2>🏨 Choisissez votre forfait</h2>
+            <div class="loader" id="optionsLoader">
+              <p>🔄 Génération des options personnalisées...</p>
+            </div>
+            <div class="travel-options" id="travelOptions"></div>
+          </div>
+   
+          <!-- Étape 3 -->
+          <div class="form-section" data-section="3">
+            <h2>👤 Informations de contact</h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="firstName">Prénom *</label>
+                <input type="text" id="firstName" required>
+              </div>
+              <div class="form-group">
+                <label for="lastName">Nom *</label>
+                <input type="text" id="lastName" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" required>
+              </div>
+              <div class="form-group">
+                <label for="phone">Téléphone *</label>
+                <input type="tel" id="phone" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="specialRequests">Demandes spéciales</label>
+              <textarea id="specialRequests" rows="3" placeholder="Allergies, préférences..."></textarea>
+            </div>
+          </div>
+   
+          <!-- Étape 4 -->
+          <div class="form-section" data-section="4">
+            <h2>📋 Récapitulatif de votre réservation</h2>
+            <div class="summary-section">
+              <div class="summary-grid" id="reservationSummary"></div>
+            </div>
+            <div class="form-group">
+              <label>
+                <input type="checkbox" id="agreeTerms" required>
+                J'accepte les conditions générales *
+              </label>
+            </div>
+          </div>
+   
+          <div class="form-navigation">
+            <button type="button" class="btn btn-secondary" id="prevStep" style="display: none;">← Précédent</button>
+            <div></div>
+            <button type="button" class="btn btn-primary" id="nextStep">Suivant →</button>
+            <button type="submit" class="btn btn-primary" id="submitReservation" style="display: none;">🔒 Confirmer</button>
+          </div>
+        </form>
+      </div>
+    </div>
+   
+    <!-- Modal de confirmation -->
+    <div id="confirmationModal" class="confirmation-modal">
+      <div class="modal-content">
+        <div style="font-size: 4rem; color: #10b981; margin-bottom: 1rem;">✅</div>
+        <h3>Réservation confirmée !</h3>
+        <div id="confirmationDetails"></div>
+        <button class="btn btn-primary" onclick="closeConfirmation()">Retour à l'accueil</button>
+      </div>
+    </div>
+   
+    <script>
+      class ReservationSystem {
+        constructor() {
+          this.currentStep = 1;
+          this.selectedOption = null;
+          this.initEventListeners();
+          this.checkAuth();
+          this.setMinDates();
+        }
+   
+        checkAuth() {
+          if (localStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'index.html?redirect=reservation.html';
+            return;
+          }
+          const userRole = localStorage.getItem('userRole');
+          if (userRole === 'admin') {
+            document.getElementById('adminLink').style.display = 'block';
+          }
+          const logoutLink = document.getElementById('logoutLink');
+          if (logoutLink) {
+            logoutLink.style.display = 'block';
+          }
+          const userEmail = localStorage.getItem('userEmail');
+          if (userEmail) {
+            document.getElementById('email').value = userEmail;
+          }
+        }
+   
+        initEventListeners() {
+          document.getElementById('nextStep').addEventListener('click', () => this.nextStep());
+          document.getElementById('prevStep').addEventListener('click', () => this.prevStep());
+          document.getElementById('reservationForm').addEventListener('submit', (e) => this.submitReservation(e));
+          document.getElementById('destination').addEventListener('change', () => this.onDestinationChange());
+          document.getElementById('departureDate').addEventListener('change', () => this.updateReturnDate());
+        }
+   
+        setMinDates() {
+          const today = new Date().toISOString().split('T')[0];
+          document.getElementById('departureDate').min = today;
+          document.getElementById('returnDate').min = today;
+        }
+   
+        updateReturnDate() {
+          const departureDate = new Date(document.getElementById('departureDate').value);
+          if (departureDate) {
+            const minReturnDate = new Date(departureDate);
+            minReturnDate.setDate(minReturnDate.getDate() + 1);
+            document.getElementById('returnDate').min = minReturnDate.toISOString().split('T')[0];
+          }
+        }
+   
+        nextStep() {
+          if (this.validateStep(this.currentStep)) {
+            if (this.currentStep === 1) {
+              this.generateTravelOptions();
+            }
+            if (this.currentStep < 4) {
+              this.currentStep++;
+              this.updateStepDisplay();
+            }
+          }
+        }
+   
+        prevStep() {
+          if (this.currentStep > 1) {
+            this.currentStep--;
+            this.updateStepDisplay();
+          }
+        }
+   
+        validateStep(step) {
+          switch(step) {
+            case 1:
+              const destination = document.getElementById('destination').value;
+              const departureDate = document.getElementById('departureDate').value;
+              const returnDate = document.getElementById('returnDate').value;
+              if (!destination || !departureDate || !returnDate) {
+                alert('Veuillez remplir tous les champs obligatoires');
+                return false;
+              }
+              if (new Date(departureDate) >= new Date(returnDate)) {
+                alert('La date de retour doit être après la date de départ');
+                return false;
+              }
+              return true;
+            case 2:
+              if (!this.selectedOption) {
+                alert('Veuillez sélectionner un forfait');
+                return false;
+              }
+              return true;
+            case 3:
+              const requiredFields = ['firstName', 'lastName', 'email', 'phone'];
+              for (let field of requiredFields) {
+                if (!document.getElementById(field).value.trim()) {
+                  alert('Veuillez remplir tous les champs obligatoires');
+                  return false;
+                }
+              }
+              this.generateSummary();
+              return true;
+            default:
+              return true;
+          }
+        }
+   
+        onDestinationChange() {
+          this.selectedOption = null;
+          document.getElementById('travelOptions').innerHTML = '';
+        }
+   
+        generateTravelOptions() {
+          document.getElementById('optionsLoader').style.display = 'block';
+          setTimeout(() => {
+            document.getElementById('optionsLoader').style.display = 'none';
+            this.displayTravelOptions();
+          }, 1500);
+        }
+   
+        displayTravelOptions() {
+          const destination = document.getElementById('destination').value;
+          const packages = this.getTravelPackages(destination);
+          
+          document.getElementById('travelOptions').innerHTML = packages.map(pkg => `
+            <div class="option-card" data-option-id="${pkg.id}" onclick="reservationSystem.selectOption('${pkg.id}')">
+              <img src="${pkg.image}" alt="${pkg.title}">
+              <div class="option-content">
+                <div class="option-title">${pkg.title}</div>
+                <div class="option-price">${pkg.price}</div>
+                <ul class="option-features">
+                  ${pkg.features.map(feature => `<li>${feature}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+          `).join('');
+        }
+   
+        getTravelPackages(destination) {
+          const packages = {
+            dakar: [
+              {
+                id: 'dakar_escapade',
+                title: 'Escapade à Dakar',
+                price: '550€',
+                image: 'https://images.unsplash.com/photo-1558618666-c9d8fc136061?w=400&h=200&fit=crop',
+                features: ['Hôtel 3* près de la plage', 'Vol A/R Paris-Dakar', 'Petit-déjeuner', 'Excursion à Gorée']
+              },
+              {
+                id: 'dakar_culture',
+                title: 'Dakar Culturelle',
+                price: '850€',
+                image: 'https://images.unsplash.com/photo-1589394616154-5e1f924517e8?w=400&h=200&fit=crop',
+                features: ['Hôtel 4* centre-ville', 'Vol A/R', 'Demi-pension', 'Tours culturels']
+              },
+              {
+                id: 'dakar_luxe',
+                title: 'Séjour Luxe à Dakar',
+                price: '1450€',
+                image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=200&fit=crop',
+                features: ['Hôtel 5* vue mer', 'Vol business', 'Pension complète', 'Spa et plage privée']
+              }
+            ],
+            lisbonne: [
+              {
+                id: 'lisbonne_comfort',
+                title: 'Séjour Confort à Lisbonne',
+                price: '850€',
+                image: 'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=400&h=200&fit=crop',
+                features: ['Hôtel 4* centre-ville', 'Vol A/R inclus', 'Petit-déjeuner', 'Guide touristique']
+              },
+              {
+                id: 'lisbonne_luxe',
+                title: 'Séjour Luxe à Lisbonne',
+                price: '1250€',
+                image: 'https://images.unsplash.com/photo-1526392060635-9d6019884377?w=400&h=200&fit=crop',
+                features: ['Hôtel 5* vue mer', 'Vol business', 'Demi-pension', 'Spa inclus']
+              }
+            ],
+            tokyo: [
+              {
+                id: 'tokyo_decouverte',
+                title: 'Découverte de Tokyo',
+                price: '1650€',
+                image: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=400&h=200&fit=crop',
+                features: ['Hôtel moderne centre', 'Vol direct A/R', 'JR Pass 7 jours', 'Tour guidé']
+              },
+              {
+                id: 'tokyo_complete',
+                title: 'Tokyo & Mont Fuji',
+                price: '2450€',
+                image: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=400&h=200&fit=crop',
+                features: ['Ryokan traditionnel', 'Vol A/R', 'Visite Fuji-San', 'Expérience kaiseki']
+              }
+            ],
+            kyoto: [
+              {
+                id: 'kyoto_tradition',
+                title: 'Kyoto Traditionnel',
+                price: '1550€',
+                image: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=400&h=200&fit=crop',
+                features: ['Ryokan 4*', 'Vol A/R', 'Pass temple', 'Cérémonie du thé']
+              },
+              {
+                id: 'kyoto_luxe',
+                title: 'Kyoto Élégance',
+                price: '2850€',
+                image: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=400&h=200&fit=crop',
+                features: ['Ryokan luxueux', 'Vol business', 'Onsen privé', 'Dîner kaiseki']
+              }
+            ],
+            reykjavik: [
+              {
+                id: 'reykjavik_aurores',
+                title: 'Chasse aux Aurores Boréales',
+                price: '1150€',
+                image: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?w=400&h=200&fit=crop',
+                features: ['Hôtel cosy centre', 'Vol A/R', 'Tour aurores boréales', 'Sources chaudes']
+              }
+            ],
+            barcelone: [
+              {
+                id: 'barcelone_culturel',
+                title: 'Barcelone Culturelle',
+                price: '750€',
+                image: 'https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=400&h=200&fit=crop',
+                features: ['Hôtel boutique', 'Vol A/R', 'Musées inclus', 'Tour à vélo']
+              },
+              {
+                id: 'barcelone_festif',
+                title: 'Barcelone Festive',
+                price: '950€',
+                image: 'https://images.unsplash.com/photo-1583422409516-2895a77efded?w=400&h=200&fit=crop',
+                features: ['Hôtel près de la Rambla', 'Vol A/R', 'Dîners tapas', 'Pass nightlife']
+              }
+            ],
+            rome: [
+              {
+                id: 'rome_antique',
+                title: 'Rome Antique',
+                price: '950€',
+                image: 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=400&h=200&fit=crop',
+                features: ['Hôtel historique', 'Vol A/R', 'Skip-the-line Colisée', 'Tour Vatican']
+              },
+              {
+                id: 'rome_gourmet',
+                title: 'Rome Gourmande',
+                price: '1450€',
+                image: 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=400&h=200&fit=crop',
+                features: ['Hôtel près de Trastevere', 'Vol A/R', 'Ateliers cuisine', 'Dégustations vin']
+              }
+            ],
+            santorini: [
+              {
+                id: 'santorini_romantique',
+                title: 'Santorini Romantique',
+                price: '1050€',
+                image: 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=400&h=200&fit=crop',
+                features: ['Suite avec vue caldeira', 'Vol A/R', 'Coucher de soleil', 'Dîner romantique']
+              }
+            ],
+            bali: [
+              {
+                id: 'bali_detente',
+                title: 'Bali Détente',
+                price: '950€',
+                image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&h=200&fit=crop',
+                features: ['Villa avec piscine', 'Vol A/R', 'Yoga quotidien', 'Spa inclus']
+              },
+              {
+                id: 'bali_aventure',
+                title: 'Bali Aventure',
+                price: '1250€',
+                image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&h=200&fit=crop',
+                features: ['Eco-lodge', 'Vol A/R', 'Randonnées', 'Surf']
+              }
+            ],
+            newyork: [
+              {
+                id: 'newyork_classic',
+                title: 'NYC Classique',
+                price: '1450€',
+                image: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=400&h=200&fit=crop',
+                features: ['Hôtel Times Square', 'Vol A/R', 'CityPass', 'Statue Liberté']
+              },
+              {
+                id: 'newyork_luxe',
+                title: 'NYC Élégance',
+                price: '2850€',
+                image: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=400&h=200&fit=crop',
+                features: ['Hôtel 5* Central Park', 'Vol business', 'Dîners gastronomiques', 'Billets Broadway']
+              }
+            ],
+            marrakech: [
+              {
+                id: 'marrakech_charmant',
+                title: 'Marrakech Charmante',
+                price: '550€',
+                image: 'https://images.unsplash.com/photo-1549263952-8a5c5b89cd20?w=400&h=200&fit=crop',
+                features: ['Riad authentique', 'Vol A/R', 'Petit-déjeuner', 'Tour souks']
+              },
+              {
+                id: 'marrakech_luxe',
+                title: 'Marrakech Luxe',
+                price: '1250€',
+                image: 'https://images.unsplash.com/photo-1549263952-8a5c5b89cd20?w=400&h=200&fit=crop',
+                features: ['Palais royal', 'Vol A/R', 'Pension complète', 'Hammam privé']
+              }
+            ],
+            zanzibar: [
+              {
+                id: 'zanzibar_paradis',
+                title: 'Zanzibar Paradis',
+                price: '1150€',
+                image: 'https://images.unsplash.com/photo-1544644181-1484b3fdfc62?w=400&h=200&fit=crop',
+                features: ['Bungalow plage', 'Vol A/R', 'All-inclusive', 'Plongée']
+              }
+            ],
+            quebec: [
+              {
+                id: 'quebec_historique',
+                title: 'Québec Historique',
+                price: '850€',
+                image: 'https://images.unsplash.com/photo-1485012885958-507450818657?w=400&h=200&fit=crop',
+                features: ['Auberge Vieux-Québec', 'Vol A/R', 'Tour château', 'Cabane à sucre']
+              }
+            ]
+          };
+          return packages[destination] || [];
+        }
+   
+        selectOption(optionId) {
+          document.querySelectorAll('.option-card').forEach(card => {
+            card.classList.remove('selected');
+          });
+          document.querySelector(`[data-option-id="${optionId}"]`).classList.add('selected');
+          this.selectedOption = optionId;
+        }
+   
+        generateSummary() {
+          const destination = document.getElementById('destination').options[document.getElementById('destination').selectedIndex].text;
+          const departureDate = document.getElementById('departureDate').value;
+          const returnDate = document.getElementById('returnDate').value;
+          const travelers = document.getElementById('travelers').value;
+          const firstName = document.getElementById('firstName').value;
+          const lastName = document.getElementById('lastName').value;
+          const selectedCard = document.querySelector('.option-card.selected');
+          const packageTitle = selectedCard.querySelector('.option-title').textContent;
+          const packagePrice = selectedCard.querySelector('.option-price').textContent;
+   
+          document.getElementById('reservationSummary').innerHTML = `
+            <div class="summary-card">
+              <h4>🌍 Destination</h4>
+              <p><strong>${destination}</strong></p>
+              <p>📅 ${new Date(departureDate).toLocaleDateString('fr-FR')} → ${new Date(returnDate).toLocaleDateString('fr-FR')}</p>
+            </div>
+            <div class="summary-card">
+              <h4>🏨 Forfait</h4>
+              <p><strong>${packageTitle}</strong></p>
+              <p style="font-size: 1.2rem; color: #2a7f8e;"><strong>${packagePrice}</strong></p>
+            </div>
+            <div class="summary-card">
+              <h4>👥 Voyageurs</h4>
+              <p><strong>${travelers} personne(s)</strong></p>
+              <p>Contact: ${firstName} ${lastName}</p>
+            </div>
+            <div class="summary-card">
+              <h4>💰 Total</h4>
+              <p style="font-size: 1.8rem; font-weight: bold; color: #2a7f8e;">${packagePrice}</p>
+              <p style="color: #666;">Taxes incluses</p>
+            </div>
+          `;
+        }
+   
+        updateStepDisplay() {
+          document.querySelectorAll('.step').forEach((step, index) => {
+            step.classList.remove('active', 'completed');
+            if (index + 1 < this.currentStep) {
+              step.classList.add('completed');
+            } else if (index + 1 === this.currentStep) {
+              step.classList.add('active');
+            }
+          });
+   
+          document.querySelectorAll('.form-section').forEach((section, index) => {
+            section.classList.remove('active');
+            if (index + 1 === this.currentStep) {
+              section.classList.add('active');
+            }
+          });
+   
+          document.getElementById('prevStep').style.display = this.currentStep > 1 ? 'block' : 'none';
+          document.getElementById('nextStep').style.display = this.currentStep < 4 ? 'block' : 'none';
+          document.getElementById('submitReservation').style.display = this.currentStep === 4 ? 'block' : 'none';
+        }
+   
+        submitReservation(e) {
+          e.preventDefault();
+          
+          if (!document.getElementById('agreeTerms').checked) {
+            alert('Veuillez accepter les conditions générales');
+            return;
+          }
+   
+          const reservation = {
+            id: 'RES-' + Date.now(),
+            date: new Date().toISOString(),
+            status: 'confirmed',
+            client: {
+              firstName: document.getElementById('firstName').value,
+              lastName: document.getElementById('lastName').value,
+              email: document.getElementById('email').value,
+              phone: document.getElementById('phone').value
+            },
+            travel: {
+              destination: document.getElementById('destination').options[document.getElementById('destination').selectedIndex].text,
+              destinationCode: document.getElementById('destination').value,
+              departureDate: document.getElementById('departureDate').value,
+              returnDate: document.getElementById('returnDate').value,
+              travelers: document.getElementById('travelers').value,
+              packageTitle: document.querySelector('.option-card.selected .option-title').textContent,
+              price: document.querySelector('.option-card.selected .option-price').textContent
+            },
+            specialRequests: document.getElementById('specialRequests').value,
+            totalAmount: document.querySelector('.option-card.selected .option-price').textContent,
+            userEmail: localStorage.getItem('userEmail')
+          };
+   
+          // Sauvegarder
+          const reservations = JSON.parse(localStorage.getItem('odyssey_reservations') || '[]');
+          reservations.push(reservation);
+          localStorage.setItem('odyssey_reservations', JSON.stringify(reservations));
+   
+          this.showConfirmation(reservation);
+        }
+   
+        showConfirmation(reservation) {
+          document.getElementById('confirmationDetails').innerHTML = `
+            <div style="text-align: left; margin: 2rem 0;">
+              <h4>📋 Numéro de réservation</h4>
+              <p style="font-size: 1.2rem; font-weight: bold; color: #2a7f8e;">${reservation.id}</p>
+              
+              <h4 style="margin-top: 1.5rem;">🌍 Voyage</h4>
+              <p><strong>${reservation.travel.destination}</strong></p>
+              <p>${new Date(reservation.travel.departureDate).toLocaleDateString('fr-FR')} → ${new Date(reservation.travel.returnDate).toLocaleDateString('fr-FR')}</p>
+              
+              <h4 style="margin-top: 1.5rem;">💰 Total</h4>
+              <p style="font-size: 1.3rem; color: #2a7f8e;"><strong>${reservation.totalAmount}</strong></p>
+              
+              <div style="background: #f0f9ff; padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                <p style="margin: 0; font-size: 0.9rem; color: #1e40af;">
+                  📧 Un email de confirmation a été envoyé à ${reservation.client.email}
+                </p>
+              </div>
+            </div>
+          `;
+          
+          document.getElementById('confirmationModal').style.display = 'flex';
+        }
+      }
+   
+      function closeConfirmation() {
+        document.getElementById('confirmationModal').style.display = 'none';
+        window.location.href = 'accueil.html';
+      }
+   
+      let reservationSystem;
+      document.addEventListener('DOMContentLoaded', () => {
+        reservationSystem = new ReservationSystem();
+      });
+    </script>
+   </body>
+   </html>

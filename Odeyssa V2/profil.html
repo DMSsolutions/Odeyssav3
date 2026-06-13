@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OdysseyIA - Mon Profil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="js/auth-check.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f3f4f6;
+      min-height: 100vh;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+    .navbar {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .navbar-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: white;
+      text-decoration: none;
+    }
+    .logo span {
+      background: linear-gradient(45deg, #60a5fa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+    .profile-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 3rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .profile-header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      animation: pulse 15s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    .profile-info {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: 700;
+      color: #667eea;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .profile-details h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .profile-details p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 1rem;
+    }
+    .profile-badges {
+      display: flex;
+      gap: 1rem;
+    }
+    .badge {
+      background: rgba(255,255,255,0.2);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      backdrop-filter: blur(10px);
+    }
+    .profile-content {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 2rem;
+    }
+    .profile-section {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: #1f2937;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 0.875rem;
+    }
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #2563eb;
+    }
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #4b5563;
+    }
+    .btn-secondary:hover {
+      background: #d1d5db;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #374151;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .preferences-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .preference-item {
+      padding: 1rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .preference-item:hover {
+      border-color: #3b82f6;
+      background: #eff6ff;
+    }
+    .preference-item.selected {
+      border-color: #3b82f6;
+      background: #3b82f6;
+      color: white;
+    }
+    .preference-item .icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: #f9fafb;
+      padding: 1.5rem;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 0.25rem;
+    }
+    .stat-label {
+      color: #6b7280;
+      font-size: 0.875rem;
+    }
+    .achievement-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .achievement-item {
+      display: flex;
+      align-items: center;
+      padding: 1rem;
+      background: #f9fafb;
+      border-radius: 8px;
+      gap: 1rem;
+    }
+    .achievement-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .achievement-details h4 {
+      margin-bottom: 0.25rem;
+      color: #1f2937;
+    }
+    .achievement-details p {
+      font-size: 0.875rem;
+      color: #6b7280;
+    }
+    .travel-history {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .travel-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .travel-item:last-child {
+      border-bottom: none;
+    }
+    .travel-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .travel-icon {
+      width: 40px;
+      height: 40px;
+      background: #eff6ff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #3b82f6;
+    }
+    .travel-date {
+      font-size: 0.875rem;
+      color: #6b7280;
+    }
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .subscription-card {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .subscription-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .subscription-card p {
+      margin-bottom: 1.5rem;
+      opacity: 0.9;
+    }
+    .price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+    .price span {
+      font-size: 1rem;
+      font-weight: 400;
+    }
+    .feature-list {
+      text-align: left;
+      margin-bottom: 1.5rem;
+    }
+    .feature-list li {
+      list-style: none;
+      padding: 0.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .feature-list li::before {
+      content: '✓';
+      background: rgba(255,255,255,0.2);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+    }
+    .btn-upgrade {
+      background: white;
+      color: #3b82f6;
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 8px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-upgrade:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    @media (max-width: 1024px) {
+      .profile-content {
+        grid-template-columns: 1fr;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .profile-info {
+        flex-direction: column;
+        text-align: center;
+      }
+      .profile-badges {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-content">
+      <div class="logo">Odyssey<span>IA</span></div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="accueil.html">Accueil</a></li>
+          <li><a href="recommandations.html">Recommandations</a></li>
+          <li><a href="reservation.html">Réservation</a></li>
+          <li><a href="ia.html">IA Voyage</a></li>
+          <li><a href="quiz.html">🎮 Quiz</a></li>
+          <li><a href="collaboration.html">Collaboration</a></li>
+          <li><a href="profil.html" class="active">Profil</a></li>
+          <li><a href="admin.html" id="adminLink" style="display: none;">Admin</a></li>
+          <li><a href="#" onclick="logout()">Déconnexion</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="profile-header">
+      <div class="profile-info">
+        <div class="profile-avatar" id="userAvatar">JD</div>
+        <div class="profile-details">
+          <h1 id="userName">Jean Dupont</h1>
+          <p id="userEmail">jean.dupont@email.com</p>
+          <div class="profile-badges">
+            <span class="badge">Membre depuis 2023</span>
+            <span class="badge" id="userRoleBadge">Premium</span>
+            <span class="badge">15 voyages</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-content">
+      <div class="main-content">
+        <div class="profile-section">
+          <h2 class="section-title">
+            Informations personnelles
+            <button class="btn btn-secondary" onclick="toggleEdit()">Modifier</button>
+          </h2>
+          <form id="profileForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">Prénom</label>
+                <input type="text" id="firstName" value="Jean" disabled>
+              </div>
+              <div class="form-group">
+                <label for="lastName">Nom</label>
+                <input type="text" id="lastName" value="Dupont" disabled>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" value="jean.dupont@email.com" disabled>
+            </div>
+            <div class="form-group">
+              <label for="phone">Téléphone</label>
+              <input type="tel" id="phone" value="+33 6 12 34 56 78" disabled>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="birthDate">Date de naissance</label>
+                <input type="date" id="birthDate" value="1990-05-15" disabled>
+              </div>
+              <div class="form-group">
+                <label for="country">Pays</label>
+                <select id="country" disabled>
+                  <option value="FR" selected>France</option>
+                  <option value="BE">Belgique</option>
+                  <option value="CH">Suisse</option>
+                  <option value="CA">Canada</option>
+                </select>
+              </div>
+            </div>
+            <div id="saveButtons" style="display: none; margin-top: 1.5rem;">
+              <button type="submit" class="btn btn-primary">Enregistrer</button>
+              <button type="button" class="btn btn-secondary" onclick="cancelEdit()">Annuler</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="profile-section">
+          <h2 class="section-title">Préférences de voyage</h2>
+          <p style="margin-bottom: 1rem; color: #6b7280;">Sélectionnez vos types de voyage préférés</p>
+          <div class="preferences-grid">
+            <div class="preference-item selected" onclick="togglePreference(this)">
+              <div class="icon">🏖️</div>
+              <div>Plage</div>
+            </div>
+            <div class="preference-item selected" onclick="togglePreference(this)">
+              <div class="icon">🏙️</div>
+              <div>Ville</div>
+            </div>
+            <div class="preference-item" onclick="togglePreference(this)">
+              <div class="icon">🏔️</div>
+              <div>Montagne</div>
+            </div>
+            <div class="preference-item selected" onclick="togglePreference(this)">
+              <div class="icon">🎨</div>
+              <div>Culture</div>
+            </div>
+            <div class="preference-item" onclick="togglePreference(this)">
+              <div class="icon">🏃</div>
+              <div>Aventure</div>
+            </div>
+            <div class="preference-item" onclick="togglePreference(this)">
+              <div class="icon">🍷</div>
+              <div>Gastronomie</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="budget">Budget moyen par voyage</label>
+            <select id="budget">
+              <option value="500">Moins de 500€</option>
+              <option value="1000" selected>500€ - 1000€</option>
+              <option value="2000">1000€ - 2000€</option>
+              <option value="3000">2000€ - 3000€</option>
+              <option value="5000">Plus de 3000€</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="profile-section">
+          <h2 class="section-title">
+            Historique des voyages
+            <a href="#" class="btn btn-secondary">Voir tout</a>
+          </h2>
+          <div class="travel-history">
+            <div class="travel-item">
+              <div class="travel-info">
+                <div class="travel-icon">✈️</div>
+                <div>
+                  <div>Tokyo, Japon</div>
+                  <div class="travel-date">Avril 2024</div>
+                </div>
+              </div>
+              <div>1,450€</div>
+            </div>
+            <div class="travel-item">
+              <div class="travel-info">
+                <div class="travel-icon">✈️</div>
+                <div>
+                  <div>New York, USA</div>
+                  <div class="travel-date">Décembre 2023</div>
+                </div>
+              </div>
+              <div>1,890€</div>
+            </div>
+            <div class="travel-item">
+              <div class="travel-info">
+                <div class="travel-icon">✈️</div>
+                <div>
+                  <div>Barcelone, Espagne</div>
+                  <div class="travel-date">Septembre 2023</div>
+                </div>
+              </div>
+              <div>650€</div>
+            </div>
+            <div class="travel-item">
+              <div class="travel-info">
+                <div class="travel-icon">✈️</div>
+                <div>
+                  <div>Bali, Indonésie</div>
+                  <div class="travel-date">Juin 2023</div>
+                </div>
+              </div>
+              <div>1,200€</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar">
+        <div class="profile-section">
+          <h3 class="section-title">Statistiques</h3>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value">15</div>
+              <div class="stat-label">Voyages réalisés</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">12</div>
+              <div class="stat-label">Pays visités</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">42k</div>
+              <div class="stat-label">Km parcourus</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">89</div>
+              <div class="stat-label">Activités</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-section">
+          <h3 class="section-title">Achievements</h3>
+          <div class="achievement-list">
+            <div class="achievement-item">
+              <div class="achievement-icon">🏆</div>
+              <div class="achievement-details">
+                <h4>Globe-trotter</h4>
+                <p>10 pays visités</p>
+              </div>
+            </div>
+            <div class="achievement-item">
+              <div class="achievement-icon">⭐</div>
+              <div class="achievement-details">
+                <h4>Voyageur fidèle</h4>
+                <p>2 ans d'ancienneté</p>
+              </div>
+            </div>
+            <div class="achievement-item">
+              <div class="achievement-icon">🎯</div>
+              <div class="achievement-details">
+                <h4>Organisateur</h4>
+                <p>5 voyages de groupe</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subscription-card">
+          <h3>Passez Premium</h3>
+          <p>Débloquez toutes les fonctionnalités</p>
+          <div class="price">9,99€<span>/mois</span></div>
+          <ul class="feature-list">
+            <li>Recommandations IA illimitées</li>
+            <li>Planification collaborative avancée</li>
+            <li>Support prioritaire 24/7</li>
+            <li>Réductions exclusives</li>
+          </ul>
+          <button class="btn-upgrade">Passer Premium</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Vérification de connexion
+    document.addEventListener('DOMContentLoaded', function() {
+      if (localStorage.getItem('isLoggedIn') !== 'true') {
+        window.location.href = 'index.html?redirect=profil.html';
+      }
+      
+      // Charger les données utilisateur
+      const userEmail = localStorage.getItem('userEmail') || 'utilisateur@email.com';
+      const userRole = localStorage.getItem('userRole') || 'user';
+      
+      // Mettre à jour l'interface
+      document.getElementById('userEmail').textContent = userEmail;
+      document.getElementById('email').value = userEmail;
+      
+      // Générer les initiales
+      const emailParts = userEmail.split('@')[0].split('.');
+      const initials = emailParts.map(part => part[0].toUpperCase()).join('');
+      document.getElementById('userAvatar').textContent = initials;
+      
+      // Mettre à jour le badge de rôle
+      const roleBadge = document.getElementById('userRoleBadge');
+      if (userRole === 'admin') {
+        roleBadge.textContent = 'Administrateur';
+        roleBadge.style.background = '#ef4444';
+      } else if (userRole === 'premium') {
+        roleBadge.textContent = 'Premium';
+        roleBadge.style.background = '#f59e0b';
+      } else {
+        roleBadge.textContent = 'Standard';
+        roleBadge.style.background = '#6b7280';
+      }
+      
+      // Afficher le lien admin si nécessaire
+      if (userRole === 'admin') {
+        const adminLink = document.getElementById('adminLink');
+        if (adminLink) adminLink.style.display = 'block';
+      }
+    });
+
+    // Gestion de l'édition du profil
+    function toggleEdit() {
+      const inputs = document.querySelectorAll('#profileForm input, #profileForm select');
+      const saveButtons = document.getElementById('saveButtons');
+      
+      inputs.forEach(input => {
+        input.disabled = !input.disabled;
+      });
+      
+      saveButtons.style.display = saveButtons.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function cancelEdit() {
+      toggleEdit();
+      // Réinitialiser les valeurs si nécessaire
+    }
+
+    // Gestion du formulaire
+    document.getElementById('profileForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Collecter les données
+      const profileData = {
+        firstName: document.getElementById('firstName').value,
+        lastName: document.getElementById('lastName').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        birthDate: document.getElementById('birthDate').value,
+        country: document.getElementById('country').value
+      };
+      
+      console.log('Mise à jour du profil:', profileData);
+      
+      // Mettre à jour l'affichage
+      document.getElementById('userName').textContent = `${profileData.firstName} ${profileData.lastName}`;
+      document.getElementById('userEmail').textContent = profileData.email;
+      localStorage.setItem('userEmail', profileData.email);
+      
+      alert('Profil mis à jour avec succès!');
+      toggleEdit();
+    });
+
+    // Gestion des préférences
+    function togglePreference(element) {
+      element.classList.toggle('selected');
+      savePreferences();
+    }
+
+    function savePreferences() {
+      const selectedPrefs = Array.from(document.querySelectorAll('.preference-item.selected'))
+        .map(item => item.textContent.trim());
+      
+      console.log('Préférences sauvegardées:', selectedPrefs);
+      // Ici, vous pouvez envoyer les préférences au serveur
+    }
+
+    // Déconnexion
+    function logout() {
+      if (confirm('Êtes-vous sûr de vouloir vous déconnecter?')) {
+        localStorage.removeItem('isLoggedIn');
+        localStorage.removeItem('userEmail');
+        localStorage.removeItem('userRole');
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
+</body>
+</html>

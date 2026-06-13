@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OdysseyIA - Statistiques</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f3f4f6;
+      min-height: 100vh;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+    .navbar {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .navbar-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: white;
+      text-decoration: none;
+    }
+    .logo span {
+      background: linear-gradient(45deg, #60a5fa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+    .page-header {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .page-header h1 {
+      font-size: 2.5rem;
+      color: #1f2937;
+    }
+    .date-filter {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    .date-filter select {
+      padding: 0.5rem 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+      background: white;
+      cursor: pointer;
+    }
+    .stats-overview {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .stat-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .stat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .stat-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .stat-icon.users { background: #dbeafe; color: #3b82f6; }
+    .stat-icon.revenue { background: #d1fae5; color: #10b981; }
+    .stat-icon.bookings { background: #fef3c7; color: #f59e0b; }
+    .stat-icon.satisfaction { background: #ede9fe; color: #8b5cf6; }
+    .stat-value {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 0.5rem;
+    }
+    .stat-label {
+      color: #6b7280;
+      font-size: 0.875rem;
+    }
+    .stat-change {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .stat-change.positive {
+      background: #d1fae5;
+      color: #065f46;
+    }
+    .stat-change.negative {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    .chart-container {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+    .chart-container.full-width {
+      grid-column: 1 / -1;
+    }
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .chart-header h2 {
+      font-size: 1.5rem;
+      color: #1f2937;
+    }
+    .chart-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .chart-action {
+      padding: 0.5rem 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: white;
+      cursor: pointer;
+      font-size: 0.875rem;
+      transition: all 0.3s ease;
+    }
+    .chart-action:hover {
+      background: #f3f4f6;
+    }
+    .chart-action.active {
+      background: #3b82f6;
+      color: white;
+      border-color: #3b82f6;
+    }
+    .table-container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      overflow: hidden;
+    }
+    .table-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .table-header h2 {
+      font-size: 1.5rem;
+      color: #1f2937;
+    }
+    .export-btn {
+      padding: 0.5rem 1rem;
+      background: #3b82f6;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .export-btn:hover {
+      background: #2563eb;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th {
+      background: #f9fafb;
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+      color: #4b5563;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    td {
+      padding: 1rem;
+      border-top: 1px solid #e5e7eb;
+    }
+    tr:hover {
+      background: #f9fafb;
+    }
+    .destination-cell {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .destination-flag {
+      font-size: 1.5rem;
+    }
+    .progress-bar {
+      width: 100px;
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #3b82f6;
+      transition: width 0.3s ease;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    .kpi-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+    .kpi-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 1.5rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+    .kpi-icon.conversion { background: #dbeafe; color: #3b82f6; }
+    .kpi-icon.retention { background: #d1fae5; color: #10b981; }
+    .kpi-icon.ltv { background: #fef3c7; color: #f59e0b; }
+    .kpi-value {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 0.5rem;
+    }
+    .kpi-label {
+      color: #6b7280;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    .kpi-description {
+      color: #9ca3af;
+      font-size: 0.875rem;
+    }
+    .insights-section {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      padding: 3rem;
+      border-radius: 12px;
+      margin-bottom: 3rem;
+    }
+    .insights-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .insights-header h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .insights-header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .insight-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .insight-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .insight-card p {
+      opacity: 0.9;
+      line-height: 1.6;
+    }
+    .insight-card .insight-action {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      background: white;
+      color: #3b82f6;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    .insight-card .insight-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    @media (max-width: 1024px) {
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .page-header {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .stats-overview {
+        grid-template-columns: 1fr;
+      }
+      .date-filter {
+        flex-direction: column;
+        width: 100%;
+      }
+      .date-filter select {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-content">
+      <div class="logo">Odyssey<span>IA</span></div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="accueil.html">Accueil</a></li>
+          <li><a href="recommandations.html">Recommandations</a></li>
+          <li><a href="reservation.html">Réservation</a></li>
+          <li><a href="collaboration.html">Collaboration</a></li>
+          <li><a href="profil.html">Profil</a></li>
+          <li><a href="statistiques.html" class="active">Statistiques</a></li>
+          <li><a href="admin.html" id="adminLink" style="display: none;">Admin</a></li>
+          <li><a href="#" onclick="logout()">Déconnexion</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="page-header">
+      <h1>Tableau de bord statistiques</h1>
+      <div class="date-filter">
+        <select id="periodFilter" onchange="updateStats()">
+          <option value="today">Aujourd'hui</option>
+          <option value="week">Cette semaine</option>
+          <option value="month" selected>Ce mois</option>
+          <option value="quarter">Ce trimestre</option>
+          <option value="year">Cette année</option>
+        </select>
+        <select id="compareFilter" onchange="updateStats()">
+          <option value="none">Sans comparaison</option>
+          <option value="previous">Période précédente</option>
+          <option value="lastyear">Année dernière</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="stats-overview">
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-icon users">👥</div>
+          <span class="stat-change positive">↑ 12%</span>
+        </div>
+        <div class="stat-value">24,583</div>
+        <div class="stat-label">Utilisateurs actifs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-icon revenue">💰</div>
+          <span class="stat-change positive">↑ 23%</span>
+        </div>
+        <div class="stat-value">€156.4k</div>
+        <div class="stat-label">Revenus totaux</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-icon bookings">✈️</div>
+          <span class="stat-change positive">↑ 8%</span>
+        </div>
+        <div class="stat-value">3,847</div>
+        <div class="stat-label">Réservations</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-icon satisfaction">⭐</div>
+          <span class="stat-change negative">↓ 2%</span>
+        </div>
+        <div class="stat-value">4.7/5</div>
+        <div class="stat-label">Satisfaction client</div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-container">
+        <div class="chart-header">
+          <h2>Évolution des revenus</h2>
+          <div class="chart-actions">
+            <button class="chart-action active" onclick="updateChart('revenue', 'daily')">Jour</button>
+            <button class="chart-action" onclick="updateChart('revenue', 'weekly')">Semaine</button>
+            <button class="chart-action" onclick="updateChart('revenue', 'monthly')">Mois</button>
+          </div>
+        </div>
+        <canvas id="revenueChart" height="200"></canvas>
+      </div>
+
+      <div class="chart-container">
+        <div class="chart-header">
+          <h2>Répartition par type de voyage</h2>
+        </div>
+        <canvas id="travelTypeChart" height="200"></canvas>
+      </div>
+
+      <div class="chart-container full-width">
+        <div class="chart-header">
+          <h2>Activité utilisateurs</h2>
+          <div class="chart-actions">
+            <button class="chart-action active" onclick="updateChart('activity', 'hourly')">Heure</button>
+            <button class="chart-action" onclick="updateChart('activity', 'daily')">Jour</button>
+            <button class="chart-action" onclick="updateChart('activity', 'weekly')">Semaine</button>
+          </div>
+        </div>
+        <canvas id="activityChart" height="150"></canvas>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon conversion">📈</div>
+        <div class="kpi-value">3.8%</div>
+        <div class="kpi-label">Taux de conversion</div>
+        <div class="kpi-description">Visiteurs convertis en clients</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon retention">🔄</div>
+        <div class="kpi-value">67%</div>
+        <div class="kpi-label">Taux de rétention</div>
+        <div class="kpi-description">Clients récurrents sur 12 mois</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon ltv">💎</div>
+        <div class="kpi-value">€892</div>
+        <div class="kpi-label">Valeur client (LTV)</div>
+        <div class="kpi-description">Valeur moyenne par client</div>
+      </div>
+    </div>
+
+    <div class="insights-section">
+      <div class="insights-header">
+        <h2>🔍 Insights IA</h2>
+        <p>Recommandations basées sur l'analyse de vos données</p>
+      </div>
+      <div class="insights-grid">
+        <div class="insight-card">
+          <h3>📊 Opportunité de croissance</h3>
+          <p>Les réservations pour l'Asie ont augmenté de 45% ce mois. Considérez l'ajout de plus de destinations asiatiques pour capitaliser sur cette tendance.</p>
+          <a href="#" class="insight-action">Explorer →</a>
+        </div>
+        <div class="insight-card">
+          <h3>⚡ Optimisation suggérée</h3>
+          <p>Le taux de conversion baisse de 15% après 22h. Envisagez une campagne de remarketing ciblée pour les visiteurs nocturnes.</p>
+          <a href="#" class="insight-action">Configurer →</a>
+        </div>
+        <div class="insight-card">
+          <h3>🎯 Segment performant</h3>
+          <p>Les utilisateurs 25-34 ans ont un panier moyen 30% supérieur. Développez des offres spécifiques pour ce segment.</p>
+          <a href="#" class="insight-action">Analyser →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <div class="table-header">
+        <h2>Top destinations</h2>
+        <button class="export-btn" onclick="exportData()">Exporter CSV</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Destination</th>
+            <th>Réservations</th>
+            <th>Revenus</th>
+            <th>Moy. séjour</th>
+            <th>Satisfaction</th>
+            <th>Progression</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="destination-cell">
+                <span class="destination-flag">🇯🇵</span>
+                <span>Tokyo, Japon</span>
+              </div>
+            </td>
+            <td>482</td>
+            <td>€24,560</td>
+            <td>7.2 jours</td>
+            <td>4.9/5 ⭐</td>
+            <td>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 85%"></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="destination-cell">
+                <span class="destination-flag">🇪🇸</span>
+                <span>Barcelone, Espagne</span>
+              </div>
+            </td>
+            <td>356</td>
+            <td>€18,340</td>
+            <td>4.5 jours</td>
+            <td>4.7/5 ⭐</td>
+            <td>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 72%"></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="destination-cell">
+                <span class="destination-flag">🇺🇸</span>
+                <span>New York, USA</span>
+              </div>
+            </td>
+            <td>298</td>
+            <td>€21,890</td>
+            <td>5.8 jours</td>
+            <td>4.6/5 ⭐</td>
+            <td>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 65%"></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="destination-cell">
+                <span class="destination-flag">🇮🇩</span>
+                <span>Bali, Indonésie</span>
+              </div>
+            </td>
+            <td>245</td>
+            <td>€19,450</td>
+            <td>10.3 jours</td>
+            <td>4.8/5 ⭐</td>
+            <td>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 58%"></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="destination-cell">
+                <span class="destination-flag">🇬🇷</span>
+                <span>Santorin, Grèce</span>
+              </div>
+            </td>
+            <td>189</td>
+            <td>€15,780</td>
+            <td>6.1 jours</td>
+            <td>4.9/5 ⭐</td>
+            <td>
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 45%"></div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // Vérification de connexion
+    document.addEventListener('DOMContentLoaded', function() {
+      if (localStorage.getItem('isLoggedIn') !== 'true') {
+        window.location.href = 'index.html?redirect=statistiques.html';
+      }
+      
+      // Afficher le lien admin si nécessaire
+      const userRole = localStorage.getItem('userRole');
+      if (userRole === 'admin') {
+        const adminLink = document.getElementById('adminLink');
+        if (adminLink) adminLink.style.display = 'block';
+      }
+      
+      // Initialiser les graphiques
+      initCharts();
+    });
+
+    // Initialisation des graphiques
+    function initCharts() {
+      // Graphique des revenus
+      const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+      new Chart(revenueCtx, {
+        type: 'line',
+        data: {
+          labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin'],
+          datasets: [{
+            label: 'Revenus 2025',
+            data: [120000, 135000, 142000, 156000, 148000, 156400],
+            borderColor: '#3b82f6',
+            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+            tension: 0.3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                callback: function(value) {
+                  return '€' + value.toLocaleString();
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // Graphique des types de voyage
+      const travelTypeCtx = document.getElementById('travelTypeChart').getContext('2d');
+      new Chart(travelTypeCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Plage', 'Ville', 'Aventure', 'Culture', 'Gastronomie'],
+          datasets: [{
+            data: [35, 25, 20, 15, 5],
+            backgroundColor: [
+              '#3b82f6',
+              '#10b981',
+              '#f59e0b',
+              '#8b5cf6',
+              '#ef4444'
+            ]
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom'
+            }
+          }
+        }
+      });
+
+      // Graphique d'activité
+      const activityCtx = document.getElementById('activityChart').getContext('2d');
+      new Chart(activityCtx, {
+        type: 'bar',
+        data: {
+          labels: ['00h', '04h', '08h', '12h', '16h', '20h'],
+          datasets: [{
+            label: 'Activité',
+            data: [150, 80, 450, 780, 920, 650],
+            backgroundColor: '#3b82f6'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false
+            }
+          }
+        }
+      });
+    }
+
+    // Mise à jour des statistiques
+    function updateStats() {
+      const period = document.getElementById('periodFilter').value;
+      const compare = document.getElementById('compareFilter').value;
+      
+      console.log('Mise à jour des stats:', { period, compare });
+      // Ici, vous pouvez ajouter la logique pour récupérer et afficher les nouvelles données
+    }
+
+    // Mise à jour des graphiques
+    function updateChart(chartType, timeframe) {
+      console.log('Mise à jour du graphique:', { chartType, timeframe });
+      // Ici, vous pouvez ajouter la logique pour mettre à jour les graphiques
+      
+      // Mettre à jour les boutons actifs
+      const buttons = event.target.parentElement.querySelectorAll('.chart-action');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    // Export des données
+    function exportData() {
+      alert('Export des données en cours...');
+      // Ici, vous pouvez ajouter la logique pour exporter les données en CSV
+    }
+
+    // Déconnexion
+    function logout() {
+      if (confirm('Êtes-vous sûr de vouloir vous déconnecter?')) {
+        localStorage.removeItem('isLoggedIn');
+        localStorage.removeItem('userEmail');
+        localStorage.removeItem('userRole');
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OdysseyIA - Accueil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="js/auth-check.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: #333;
+      line-height: 1.6;
+    }
+    .navbar {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: white;
+      text-decoration: none;
+    }
+    .logo span {
+      background: linear-gradient(45deg, #60a5fa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: white;
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(45deg, #fff, #f0f9ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 2.5rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .cta {
+      background: linear-gradient(135deg, #2a7f8e, #1d5c66);
+      color: white;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+      display: inline-block;
+      box-shadow: 0 10px 30px rgba(42, 127, 142, 0.3);
+    }
+    .cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(42, 127, 142, 0.4);
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 4rem 0;
+    }
+    .feature {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 2.5rem;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+    .feature:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+    }
+    .feature h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #1f2937;
+    }
+    .footer {
+      background: rgba(31, 41, 55, 0.9);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 4rem;
+    }
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.5rem; }
+      .nav-links { display: none; }
+      .navbar-content { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-content">
+      <div class="logo">Odyssey<span>IA</span></div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="accueil.html" class="active">Accueil</a></li>
+          <li><a href="recommandations.html">Recommandations</a></li>
+          <li><a href="reservation.html">Réservation</a></li>
+          <li><a href="ia.html">IA Voyage</a></li>
+          <li><a href="quiz.html">🎮 Quiz</a></li>
+          <li><a href="collaboration.html">Collaboration</a></li>
+          <li><a href="profil.html">Profil</a></li>
+          <li><a href="admin.html" id="adminLink" style="display: none;">Admin</a></li>
+          <li><a href="#" onclick="logout()" id="logoutLink" style="display: none;">Déconnexion</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Organisez vos voyages <br> avec l'intelligence artificielle</h1>
+      <p>Découvrez des destinations personnalisées, collaborez facilement avec vos amis et vivez une nouvelle expérience de planification.</p>
+      <a href="recommandations.html" class="cta">Commencer maintenant</a>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="features">
+      <div class="feature">
+        <h3>💡 Suggestions personnalisées</h3>
+        <p>Profitez de recommandations basées sur vos préférences, votre budget et vos centres d'intérêt grâce à notre IA avancée.</p>
+      </div>
+      <div class="feature">
+        <h3>🤝 Espace collaboratif</h3>
+        <p>Votez, discutez et planifiez vos vacances ensemble de façon simple et interactive avec vos amis et famille.</p>
+      </div>
+      <div class="feature">
+        <h3>📍 Intégration intelligente</h3>
+        <p>Visualisez les lieux et itinéraires avec des cartes interactives, accédez aux infos vols en temps réel.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2025 OdysseyIA - Tous droits réservés</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      // Mettre à jour l'interface si connecté
+      if (localStorage.getItem("isLoggedIn") === "true") {
+        const adminLink = document.getElementById('adminLink');
+        const logoutLink = document.getElementById('logoutLink');
+        const userRole = localStorage.getItem('userRole');
+        
+        if (userRole === 'admin' && adminLink) {
+          adminLink.style.display = 'block';
+        }
+        if (logoutLink) {
+          logoutLink.style.display = 'block';
+        }
+      }
+    });
+  </script>
+</body>
+</html>

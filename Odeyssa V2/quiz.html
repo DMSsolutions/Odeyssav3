@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OdysseyIA - Quiz Voyage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="js/auth-check.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: #1f2937;
+    }
+    .navbar {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: white;
+      text-decoration: none;
+    }
+    .logo span {
+      background: linear-gradient(45deg, #60a5fa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+    .stats-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+    }
+    .stat-item {
+      text-align: center;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 15px;
+      color: white;
+    }
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    .stat-label {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+    .streak-container {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .streak-fire {
+      font-size: 4rem;
+      animation: pulse 0.5s ease-in-out infinite alternate;
+    }
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+    .streak-text {
+      color: white;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+    .quiz-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      animation: fadeInUp 0.5s ease;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .question-number {
+      color: #667eea;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .question-text {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      color: #1f2937;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .option-btn {
+      padding: 1.25rem 1.5rem;
+      border: 2px solid #e5e7eb;
+      background: white;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .option-btn:hover {
+      border-color: #667eea;
+      background: #f3f4f6;
+      transform: translateY(-2px);
+    }
+    .option-btn.correct {
+      background: #d1fae5;
+      border-color: #10b981;
+      color: #059669;
+    }
+    .option-btn.incorrect {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #dc2626;
+    }
+    .feedback {
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .feedback.correct {
+      background: #d1fae5;
+      color: #059669;
+    }
+    .feedback.incorrect {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+    .next-btn {
+      margin-top: 1.5rem;
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .next-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    }
+    .result-card {
+      text-align: center;
+      padding: 2rem;
+    }
+    .result-icon {
+      font-size: 5rem;
+      margin-bottom: 1rem;
+    }
+    .result-title {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .result-text {
+      font-size: 1.1rem;
+      color: #6b7280;
+      margin-bottom: 2rem;
+    }
+    .restart-btn {
+      padding: 1rem 3rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .restart-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    }
+    .difficulty-selector {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .diff-btn {
+      padding: 0.75rem 1.5rem;
+      border: 2px solid #e5e7eb;
+      background: white;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .diff-btn.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-color: #667eea;
+    }
+    .diff-btn:hover {
+      border-color: #667eea;
+    }
+    @media (max-width: 768px) {
+      .options-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-content">
+      <a href="accueil.html" class="logo">Odyssey<span>IA</span></a>
+      <ul class="nav-links">
+        <li><a href="accueil.html">Accueil</a></li>
+        <li><a href="recommandations.html">Recommandations</a></li>
+        <li><a href="reservation.html">Réservation</a></li>
+        <li><a href="ia.html">IA Voyage</a></li>
+        <li><a href="quiz.html" class="active">🎮 Quiz</a></li>
+        <li><a href="collaboration.html">Collaboration</a></li>
+        <li><a href="profil.html">Profil</a></li>
+        <li><a href="admin.html" id="adminLink" style="display: none;">Admin</a></li>
+        <li><a href="#" onclick="logout()" id="logoutLink" style="display: none;">Déconnexion</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="streak-container">
+      <div class="streak-fire" id="streakFire">🔥</div>
+      <div class="streak-text" id="streakText">Série de <span id="streakCount">0</span> victoires !</div>
+    </div>
+
+    <div class="stats-card">
+      <div class="stats-grid">
+        <div class="stat-item" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+          <div class="stat-number" id="totalCorrect">0</div>
+          <div class="stat-label">Bonnes réponses</div>
+        </div>
+        <div class="stat-item" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+          <div class="stat-number" id="totalQuestions">0</div>
+          <div class="stat-label">Questions</div>
+        </div>
+        <div class="stat-item" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+          <div class="stat-number" id="bestStreak">0</div>
+          <div class="stat-label">Meilleure série</div>
+        </div>
+        <div class="stat-item" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);">
+          <div class="stat-number" id="accuracy">0%</div>
+          <div class="stat-label">Précision</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="difficulty-selector">
+      <button class="diff-btn active" onclick="selectDifficulty('easy')">🌱 Facile</button>
+      <button class="diff-btn" onclick="selectDifficulty('medium')">🌿 Moyen</button>
+      <button class="diff-btn" onclick="selectDifficulty('hard')">🌳 Difficile</button>
+    </div>
+
+    <div class="quiz-card" id="quizContainer">
+    </div>
+  </div>
+
+  <script>
+    const questions = {
+      easy: [
+        { question: "Quelle est la capitale de la France ?", options: ["Lyon", "Paris", "Marseille", "Bordeaux"], correct: 1 },
+        { question: "Quel pays est connu pour les pyramides de Gizeh ?", options: ["Mexique", "Égypte", "Inde", "Chine"], correct: 1 },
+        { question: "Quel est le plus grand océan du monde ?", options: ["Atlantique", "Indien", "Pacifique", "Arctique"], correct: 2 },
+        { question: "Quelle ville est connue comme la ville des lumières ?", options: ["New York", "Tokyo", "Paris", "Londres"], correct: 2 },
+        { question: "Quel pays a inventé la pizza ?", options: ["Italie", "France", "Espagne", "Grèce"], correct: 0 },
+        { question: "Quel monument est symbole de Paris ?", options: ["Big Ben", "Tour Eiffel", "Colisée", "Statue de la Liberté"], correct: 1 },
+        { question: "Quelle est la monnaie du Japon ?", options: ["Won", "Yuan", "Yen", "Ringgit"], correct: 2 },
+        { question: "Quel pays est le plus peuplé du monde ?", options: ["Inde", "Chine", "États-Unis", "Indonésie"], correct: 1 }
+      ],
+      medium: [
+        { question: "Quel pays a la forme d'une botte ?", options: ["Espagne", "Italie", "Portugal", "Grèce"], correct: 1 },
+        { question: "Quelle rivière traverse Paris ?", options: ["Rhône", "Loire", "Seine", "Garonne"], correct: 2 },
+        { question: "Combien y a-t-il de continents ?", options: ["5", "6", "7", "8"], correct: 2 },
+        { question: "Quelle est la capitale de l'Australie ?", options: ["Sydney", "Melbourne", "Canberra", "Brisbane"], correct: 2 },
+        { question: "Dans quel pays se trouve la Tour de Pise ?", options: ["Italie", "France", "Espagne", "Allemagne"], correct: 0 },
+        { question: "Quel est le plus haut sommet du monde ?", options: ["Mont Blanc", "K2", "Everest", "Kilimandjaro"], correct: 2 },
+        { question: "Quel pays est connu comme le pays du soleil levant ?", options: ["Thaïlande", "Chine", "Corée du Sud", "Japon"], correct: 3 },
+        { question: "Quelle mer sépare l'Afrique de l'Europe ?", options: ["Mer Rouge", "Méditerranée", "Noire", "Baltique"], correct: 1 }
+      ],
+      hard: [
+        { question: "Quel est le plus petit pays du monde ?", options: ["Monaco", "Saint-Marin", "Vatican", "Liechtenstein"], correct: 2 },
+        { question: "Quelle ville a été la capitale du Japon avant Tokyo ?", options: ["Osaka", "Kyoto", "Nagoya", "Hiroshima"], correct: 1 },
+        { question: "Combien de pays y a-t-il en Afrique ?", options: ["48", "54", "60", "65"], correct: 1 },
+        { question: "Quelle est la capitale du Canada ?", options: ["Toronto", "Montréal", "Vancouver", "Ottawa"], correct: 3 },
+        { question: "Dans quel pays se trouve Machu Picchu ?", options: ["Pérou", "Mexique", "Équateur", "Bolivie"], correct: 0 },
+        { question: "Quel est le fleuve le plus long du monde ?", options: ["Amazonie", "Nil", "Mississippi", "Yangtsé"], correct: 1 },
+        { question: "Quelle est la seule capitale européenne située sur deux continents ?", options: ["Istanbul", "Moscou", "Athènes", "Budapest"], correct: 0 },
+        { question: "Quel pays comporte le plus de îles au monde ?", options: ["Indonésie", "Philippines", "Suède", "Finlande"], correct: 2 }
+      ]
+    };
+
+    let stats = JSON.parse(localStorage.getItem('quizStats')) || {
+      totalCorrect: 0,
+      totalQuestions: 0,
+      currentStreak: 0,
+      bestStreak: 0
+    };
+
+    let currentDifficulty = 'easy';
+    let currentQuestionIndex = 0;
+    let usedQuestions = [];
+
+    function updateStats() {
+      document.getElementById('totalCorrect').textContent = stats.totalCorrect;
+      document.getElementById('totalQuestions').textContent = stats.totalQuestions;
+      document.getElementById('bestStreak').textContent = stats.bestStreak;
+      document.getElementById('streakCount').textContent = stats.currentStreak;
+      document.getElementById('accuracy').textContent = stats.totalQuestions > 0 
+        ? Math.round((stats.totalCorrect / stats.totalQuestions) * 100) + '%' 
+        : '0%';
+      
+      if (stats.currentStreak >= 5) {
+        document.getElementById('streakFire').textContent = '🔥🔥🔥';
+      } else if (stats.currentStreak >= 3) {
+        document.getElementById('streakFire').textContent = '🔥🔥';
+      } else if (stats.currentStreak >= 1) {
+        document.getElementById('streakFire').textContent = '🔥';
+      } else {
+        document.getElementById('streakFire').textContent = '💪';
+      }
+    }
+
+    function saveStats() {
+      localStorage.setItem('quizStats', JSON.stringify(stats));
+    }
+
+    function selectDifficulty(diff) {
+      currentDifficulty = diff;
+      document.querySelectorAll('.diff-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      usedQuestions = [];
+      currentQuestionIndex = 0;
+      loadQuestion();
+    }
+
+    function getRandomQuestion() {
+      const available = questions[currentDifficulty].filter((_, i) => !usedQuestions.includes(i));
+      if (available.length === 0) {
+        usedQuestions = [];
+        return getRandomQuestion();
+      }
+      const randomIndex = Math.floor(Math.random() * available.length);
+      const originalIndex = questions[currentDifficulty].indexOf(available[randomIndex]);
+      usedQuestions.push(originalIndex);
+      return available[randomIndex];
+    }
+
+    function loadQuestion() {
+      const question = getRandomQuestion();
+      const container = document.getElementById('quizContainer');
+      
+      container.innerHTML = `
+        <div class="question-number">Question ${currentQuestionIndex + 1}</div>
+        <div class="question-text">${question.question}</div>
+        <div class="options-grid">
+          ${question.options.map((opt, i) => `
+            <button class="option-btn" onclick="checkAnswer(${i}, ${question.correct})">${opt}</button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function checkAnswer(selected, correct) {
+      const buttons = document.querySelectorAll('.option-btn');
+      buttons.forEach(btn => btn.disabled = true);
+      
+      buttons[correct].classList.add('correct');
+      if (selected !== correct) {
+        buttons[selected].classList.add('incorrect');
+      }
+
+      stats.totalQuestions++;
+      
+      if (selected === correct) {
+        stats.totalCorrect++;
+        stats.currentStreak++;
+        if (stats.currentStreak > stats.bestStreak) {
+          stats.bestStreak = stats.currentStreak;
+        }
+        showFeedback(true);
+      } else {
+        stats.currentStreak = 0;
+        showFeedback(false);
+      }
+
+      saveStats();
+      updateStats();
+      currentQuestionIndex++;
+      showNextButton();
+    }
+
+    function showFeedback(isCorrect) {
+      const container = document.getElementById('quizContainer');
+      const feedback = document.createElement('div');
+      feedback.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+      
+      if (isCorrect) {
+        const messages = [
+          "Bravo ! 🎉",
+          "Excelent ! 🌟",
+          "Parfait ! 💪",
+          "Super ! ✨",
+          "Bien joué ! 👏"
+        ];
+        feedback.textContent = messages[Math.floor(Math.random() * messages.length)];
+      } else {
+        feedback.textContent = "Dommage ! Ne te décourage pas ! 💪";
+      }
+      
+      container.appendChild(feedback);
+    }
+
+    function showNextButton() {
+      const container = document.getElementById('quizContainer');
+      const btn = document.createElement('button');
+      btn.className = 'next-btn';
+      btn.textContent = 'Question suivante →';
+      btn.onclick = loadQuestion;
+      container.appendChild(btn);
+    }
+
+    function init() {
+      const adminLink = document.getElementById('adminLink');
+      const logoutLink = document.getElementById('logoutLink');
+      const userRole = localStorage.getItem('userRole');
+      if (userRole === 'admin' && adminLink) adminLink.style.display = 'block';
+      if (logoutLink) logoutLink.style.display = 'block';
+      
+      updateStats();
+      loadQuestion();
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

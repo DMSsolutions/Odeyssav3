@@ -1,0 +1,641 @@
+{
+    "destinations": [
+      {
+        "id": 1,
+        "name": "Tokyo",
+        "country": "Japon",
+        "countryCode": "JP",
+        "continent": "Asie",
+        "image": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf",
+        "description": "Métropole futuriste où tradition et modernité se rencontrent harmonieusement",
+        "shortDescription": "Capitale high-tech du Japon",
+        "coordinates": {
+          "lat": 35.6762,
+          "lng": 139.6503
+        },
+        "bestMonths": ["mars", "avril", "mai", "octobre", "novembre"],
+        "averageTemperature": {
+          "summer": 28,
+          "winter": 8
+        },
+        "priceRange": {
+          "budget": 80,
+          "medium": 150,
+          "luxury": 300,
+          "currency": "EUR"
+        },
+        "flightDuration": "12h30",
+        "timeZone": "GMT+9",
+        "language": ["japonais"],
+        "currency": "JPY",
+        "categories": ["ville", "culture", "gastronomie", "technologie"],
+        "activities": [
+          {
+            "name": "Visite du temple Senso-ji",
+            "type": "culture",
+            "duration": "2h",
+            "price": 0
+          },
+          {
+            "name": "Montée à la Tokyo Skytree",
+            "type": "panorama",
+            "duration": "1h30",
+            "price": 25
+          },
+          {
+            "name": "Quartier de Shibuya",
+            "type": "shopping",
+            "duration": "3h",
+            "price": 0
+          }
+        ],
+        "highlights": [
+          "Cerisiers en fleurs au printemps",
+          "Cuisine raffinée et street food",
+          "Temples historiques",
+          "Quartiers futuristes"
+        ],
+        "visaRequired": false,
+        "safetyRating": 9.5,
+        "popularityScore": 95,
+        "sustainabilityScore": 8.2,
+        "familyFriendly": true,
+        "tags": ["métropole", "sakura", "sushi", "manga", "temples"]
+      },
+      {
+        "id": 2,
+        "name": "Bali",
+        "country": "Indonésie",
+        "countryCode": "ID",
+        "continent": "Asie",
+        "image": "https://images.unsplash.com/photo-1537996194471-e657df975ab4",
+        "description": "Île paradisiaque connue pour ses plages, temples et rizières en terrasses",
+        "shortDescription": "Île des Dieux",
+        "coordinates": {
+          "lat": -8.3405,
+          "lng": 115.0920
+        },
+        "bestMonths": ["avril", "mai", "juin", "juillet", "août", "septembre"],
+        "averageTemperature": {
+          "summer": 30,
+          "winter": 27
+        },
+        "priceRange": {
+          "budget": 30,
+          "medium": 80,
+          "luxury": 200,
+          "currency": "EUR"
+        },
+        "flightDuration": "16h",
+        "timeZone": "GMT+8",
+        "language": ["indonésien", "anglais"],
+        "currency": "IDR",
+        "categories": ["plage", "culture", "nature", "spiritualité"],
+        "activities": [
+          {
+            "name": "Surf à Canggu",
+            "type": "sport",
+            "duration": "3h",
+            "price": 35
+          },
+          {
+            "name": "Visite des rizières de Tegallalang",
+            "type": "nature",
+            "duration": "2h",
+            "price": 10
+          },
+          {
+            "name": "Temple de Tanah Lot",
+            "type": "culture",
+            "duration": "2h",
+            "price": 15
+          }
+        ],
+        "highlights": [
+          "Plages de sable blanc",
+          "Temples hindous majestueux",
+          "Rizières en terrasses",
+          "Culture balinaise authentique"
+        ],
+        "visaRequired": true,
+        "safetyRating": 8.0,
+        "popularityScore": 88,
+        "sustainabilityScore": 6.5,
+        "familyFriendly": true,
+        "tags": ["plage", "surf", "yoga", "temples", "rizières"]
+      },
+      {
+        "id": 3,
+        "name": "Santorin",
+        "country": "Grèce",
+        "countryCode": "GR",
+        "continent": "Europe",
+        "image": "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff",
+        "description": "Île volcanique célèbre pour ses maisons blanches aux toits bleus et ses couchers de soleil",
+        "shortDescription": "Perle des Cyclades",
+        "coordinates": {
+          "lat": 36.3932,
+          "lng": 25.4615
+        },
+        "bestMonths": ["mai", "juin", "septembre", "octobre"],
+        "averageTemperature": {
+          "summer": 28,
+          "winter": 12
+        },
+        "priceRange": {
+          "budget": 70,
+          "medium": 150,
+          "luxury": 400,
+          "currency": "EUR"
+        },
+        "flightDuration": "3h30",
+        "timeZone": "GMT+2",
+        "language": ["grec", "anglais"],
+        "currency": "EUR",
+        "categories": ["plage", "romantique", "culture", "gastronomie"],
+        "activities": [
+          {
+            "name": "Coucher de soleil à Oia",
+            "type": "panorama",
+            "duration": "2h",
+            "price": 0
+          },
+          {
+            "name": "Dégustation de vins",
+            "type": "gastronomie",
+            "duration": "3h",
+            "price": 45
+          },
+          {
+            "name": "Balade en bateau vers la caldeira",
+            "type": "excursion",
+            "duration": "5h",
+            "price": 80
+          }
+        ],
+        "highlights": [
+          "Architecture cycladique",
+          "Couchers de soleil légendaires",
+          "Plages volcaniques",
+          "Gastronomie méditerranéenne"
+        ],
+        "visaRequired": false,
+        "safetyRating": 9.0,
+        "popularityScore": 92,
+        "sustainabilityScore": 7.0,
+        "familyFriendly": true,
+        "tags": ["romantique", "cyclades", "volcan", "vin", "architecture"]
+      },
+      {
+        "id": 4,
+        "name": "New York",
+        "country": "États-Unis",
+        "countryCode": "US",
+        "continent": "Amérique du Nord",
+        "image": "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9",
+        "description": "La ville qui ne dort jamais, métropole emblématique de la culture américaine",
+        "shortDescription": "Big Apple",
+        "coordinates": {
+          "lat": 40.7128,
+          "lng": -74.0060
+        },
+        "bestMonths": ["avril", "mai", "septembre", "octobre", "novembre", "décembre"],
+        "averageTemperature": {
+          "summer": 29,
+          "winter": 3
+        },
+        "priceRange": {
+          "budget": 100,
+          "medium": 200,
+          "luxury": 500,
+          "currency": "EUR"
+        },
+        "flightDuration": "8h",
+        "timeZone": "GMT-5",
+        "language": ["anglais"],
+        "currency": "USD",
+        "categories": ["ville", "culture", "shopping", "gastronomie"],
+        "activities": [
+          {
+            "name": "Statue de la Liberté",
+            "type": "monument",
+            "duration": "4h",
+            "price": 25
+          },
+          {
+            "name": "Broadway Show",
+            "type": "spectacle",
+            "duration": "3h",
+            "price": 120
+          },
+          {
+            "name": "Central Park",
+            "type": "nature",
+            "duration": "2h",
+            "price": 0
+          }
+        ],
+        "highlights": [
+          "Gratte-ciels emblématiques",
+          "Musées de renommée mondiale",
+          "Spectacles de Broadway",
+          "Diversité culturelle"
+        ],
+        "visaRequired": true,
+        "safetyRating": 7.5,
+        "popularityScore": 96,
+        "sustainabilityScore": 6.0,
+        "familyFriendly": true,
+        "tags": ["métropole", "broadway", "musées", "shopping", "gratte-ciel"]
+      },
+      {
+        "id": 5,
+        "name": "Barcelone",
+        "country": "Espagne",
+        "countryCode": "ES",
+        "continent": "Europe",
+        "image": "https://images.unsplash.com/photo-1583422409516-2895a77efded",
+        "description": "Ville méditerranéenne vibrante, célèbre pour l'architecture de Gaudí",
+        "shortDescription": "Capitale catalane",
+        "coordinates": {
+          "lat": 41.3851,
+          "lng": 2.1734
+        },
+        "bestMonths": ["avril", "mai", "juin", "septembre", "octobre"],
+        "averageTemperature": {
+          "summer": 28,
+          "winter": 13
+        },
+        "priceRange": {
+          "budget": 60,
+          "medium": 120,
+          "luxury": 250,
+          "currency": "EUR"
+        },
+        "flightDuration": "2h",
+        "timeZone": "GMT+1",
+        "language": ["espagnol", "catalan"],
+        "currency": "EUR",
+        "categories": ["ville", "plage", "culture", "gastronomie", "architecture"],
+        "activities": [
+          {
+            "name": "Sagrada Familia",
+            "type": "monument",
+            "duration": "2h",
+            "price": 26
+          },
+          {
+            "name": "Parc Güell",
+            "type": "parc",
+            "duration": "2h",
+            "price": 10
+          },
+          {
+            "name": "Las Ramblas",
+            "type": "promenade",
+            "duration": "1h",
+            "price": 0
+          }
+        ],
+        "highlights": [
+          "Architecture de Gaudí",
+          "Plages urbaines",
+          "Tapas et gastronomie",
+          "Vie nocturne animée"
+        ],
+        "visaRequired": false,
+        "safetyRating": 8.0,
+        "popularityScore": 90,
+        "sustainabilityScore": 7.5,
+        "familyFriendly": true,
+        "tags": ["gaudí", "plage", "tapas", "football", "modernisme"]
+      },
+      {
+        "id": 6,
+        "name": "Dubaï",
+        "country": "Émirats Arabes Unis",
+        "countryCode": "AE",
+        "continent": "Asie",
+        "image": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c",
+        "description": "Métropole futuriste du désert, symbole de luxe et d'innovation",
+        "shortDescription": "Ville du futur",
+        "coordinates": {
+          "lat": 25.2048,
+          "lng": 55.2708
+        },
+        "bestMonths": ["novembre", "décembre", "janvier", "février", "mars"],
+        "averageTemperature": {
+          "summer": 40,
+          "winter": 24
+        },
+        "priceRange": {
+          "budget": 80,
+          "medium": 180,
+          "luxury": 500,
+          "currency": "EUR"
+        },
+        "flightDuration": "6h30",
+        "timeZone": "GMT+4",
+        "language": ["arabe", "anglais"],
+        "currency": "AED",
+        "categories": ["ville", "luxe", "shopping", "désert"],
+        "activities": [
+          {
+            "name": "Burj Khalifa",
+            "type": "monument",
+            "duration": "2h",
+            "price": 40
+          },
+          {
+            "name": "Safari dans le désert",
+            "type": "aventure",
+            "duration": "6h",
+            "price": 70
+          },
+          {
+            "name": "Dubai Mall",
+            "type": "shopping",
+            "duration": "4h",
+            "price": 0
+          }
+        ],
+        "highlights": [
+          "Architecture record",
+          "Shopping de luxe",
+          "Expériences désert",
+          "Plages et îles artificielles"
+        ],
+        "visaRequired": true,
+        "safetyRating": 9.5,
+        "popularityScore": 85,
+        "sustainabilityScore": 5.0,
+        "familyFriendly": true,
+        "tags": ["luxe", "désert", "gratte-ciel", "shopping", "innovation"]
+      },
+      {
+        "id": 7,
+        "name": "Reykjavik",
+        "country": "Islande",
+        "countryCode": "IS",
+        "continent": "Europe",
+        "image": "https://images.unsplash.com/photo-1519452575417-564c1401ecc0",
+        "description": "Capitale nordique entourée de paysages volcaniques spectaculaires",
+        "shortDescription": "Terre de feu et de glace",
+        "coordinates": {
+          "lat": 64.1466,
+          "lng": -21.9426
+        },
+        "bestMonths": ["juin", "juillet", "août"],
+        "averageTemperature": {
+          "summer": 13,
+          "winter": 0
+        },
+        "priceRange": {
+          "budget": 100,
+          "medium": 200,
+          "luxury": 400,
+          "currency": "EUR"
+        },
+        "flightDuration": "3h30",
+        "timeZone": "GMT+0",
+        "language": ["islandais", "anglais"],
+        "currency": "ISK",
+        "categories": ["nature", "aventure", "aurores boréales"],
+        "activities": [
+          {
+            "name": "Blue Lagoon",
+            "type": "détente",
+            "duration": "3h",
+            "price": 80
+          },
+          {
+            "name": "Chasse aux aurores boréales",
+            "type": "nature",
+            "duration": "4h",
+            "price": 90
+          },
+          {
+            "name": "Golden Circle",
+            "type": "excursion",
+            "duration": "8h",
+            "price": 75
+          }
+        ],
+        "highlights": [
+          "Aurores boréales",
+          "Geysers et volcans",
+          "Sources chaudes",
+          "Glaciers majestueux"
+        ],
+        "visaRequired": false,
+        "safetyRating": 9.8,
+        "popularityScore": 82,
+        "sustainabilityScore": 9.0,
+        "familyFriendly": true,
+        "tags": ["nature", "volcans", "aurores", "glaciers", "vikings"]
+      },
+      {
+        "id": 8,
+        "name": "Marrakech",
+        "country": "Maroc",
+        "countryCode": "MA",
+        "continent": "Afrique",
+        "image": "https://res.cloudinary.com/lastminute-contenthub/s--YkgwHC2T--/c_limit,w_1920/f_auto/q_auto:eco/v1/DAM/Photos/Destinations/Africa/Morocco/Marrakech/shutterstock_1116613160",
+        "description": "Ville impériale aux mille couleurs, entre souks animés et palais somptueux",
+        "shortDescription": "Perle du Sud",
+        "coordinates": {
+          "lat": 31.6295,
+          "lng": -7.9811
+        },
+        "bestMonths": ["mars", "avril", "mai", "octobre", "novembre"],
+        "averageTemperature": {
+          "summer": 38,
+          "winter": 18
+        },
+        "priceRange": {
+          "budget": 40,
+          "medium": 90,
+          "luxury": 200,
+          "currency": "EUR"
+        },
+        "flightDuration": "3h30",
+        "timeZone": "GMT+0",
+        "language": ["arabe", "français"],
+        "currency": "MAD",
+        "categories": ["culture", "shopping", "gastronomie", "désert"],
+        "activities": [
+          {
+            "name": "Place Jemaa el-Fna",
+            "type": "culture",
+            "duration": "2h",
+            "price": 0
+          },
+          {
+            "name": "Jardin Majorelle",
+            "type": "jardin",
+            "duration": "1h30",
+            "price": 12
+          },
+          {
+            "name": "Hammam traditionnel",
+            "type": "détente",
+            "duration": "2h",
+            "price": 40
+          }
+        ],
+        "highlights": [
+          "Médina historique",
+          "Souks colorés",
+          "Riads authentiques",
+          "Cuisine marocaine"
+        ],
+        "visaRequired": false,
+        "safetyRating": 7.5,
+        "popularityScore": 86,
+        "sustainabilityScore": 6.5,
+        "familyFriendly": true,
+        "tags": ["souks", "médina", "épices", "artisanat", "riad"]
+      },
+      {
+        "id": 9,
+        "name": "Sydney",
+        "country": "Australie",
+        "countryCode": "AU",
+        "continent": "Océanie",
+        "image": "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9",
+        "description": "Métropole côtière dynamique avec des plages emblématiques et une vie urbaine vibrante",
+        "shortDescription": "Harbour City",
+        "coordinates": {
+          "lat": -33.8688,
+          "lng": 151.2093
+        },
+        "bestMonths": ["septembre", "octobre", "novembre", "mars", "avril"],
+        "averageTemperature": {
+          "summer": 26,
+          "winter": 17
+        },
+        "priceRange": {
+          "budget": 90,
+          "medium": 170,
+          "luxury": 350,
+          "currency": "EUR"
+        },
+        "flightDuration": "22h",
+        "timeZone": "GMT+10",
+        "language": ["anglais"],
+        "currency": "AUD",
+        "categories": ["ville", "plage", "nature", "culture"],
+        "activities": [
+          {
+            "name": "Opéra de Sydney",
+            "type": "monument",
+            "duration": "1h30",
+            "price": 42
+          },
+          {
+            "name": "Bondi Beach",
+            "type": "plage",
+            "duration": "3h",
+            "price": 0
+          },
+          {
+            "name": "Harbour Bridge Climb",
+            "type": "aventure",
+            "duration": "3h",
+            "price": 150
+          }
+        ],
+        "highlights": [
+          "Opéra emblématique",
+          "Plages de surf",
+          "Harbour Bridge",
+          "Vie culturelle riche"
+        ],
+        "visaRequired": true,
+        "safetyRating": 9.0,
+        "popularityScore": 88,
+        "sustainabilityScore": 7.5,
+        "familyFriendly": true,
+        "tags": ["opéra", "plages", "surf", "koalas", "harbour"]
+      },
+      {
+        "id": 10,
+        "name": "Rio de Janeiro",
+        "country": "Brésil",
+        "countryCode": "BR",
+        "continent": "Amérique du Sud",
+        "image": "https://images.unsplash.com/photo-1516306580123-e6e52b1b7b5f",
+        "description": "Ville merveilleuse entre montagnes et océan, célèbre pour son carnaval",
+        "shortDescription": "Cidade Maravilhosa",
+        "coordinates": {
+          "lat": -22.9068,
+          "lng": -43.1729
+        },
+        "bestMonths": ["mai", "juin", "juillet", "août", "septembre"],
+        "averageTemperature": {
+          "summer": 30,
+          "winter": 21
+        },
+        "priceRange": {
+          "budget": 50,
+          "medium": 100,
+          "luxury": 250,
+          "currency": "EUR"
+        },
+        "flightDuration": "11h30",
+        "timeZone": "GMT-3",
+        "language": ["portugais"],
+        "currency": "BRL",
+        "categories": ["plage", "culture", "nature", "fête"],
+        "activities": [
+          {
+            "name": "Christ Rédempteur",
+            "type": "monument",
+            "duration": "3h",
+            "price": 20
+          },
+          {
+            "name": "Plage de Copacabana",
+            "type": "plage",
+            "duration": "3h",
+            "price": 0
+          },
+          {
+            "name": "Pain de Sucre",
+            "type": "panorama",
+            "duration": "2h",
+            "price": 25
+          }
+        ],
+        "highlights": [
+          "Plages mythiques",
+          "Christ Rédempteur",
+          "Carnaval légendaire",
+          "Samba et caipirinha"
+        ],
+        "visaRequired": false,
+        "safetyRating": 6.5,
+        "popularityScore": 84,
+        "sustainabilityScore": 6.0,
+        "familyFriendly": true,
+        "tags": ["carnaval", "samba", "plages", "christ", "football"]
+      }
+    ],
+    "filters": {
+      "continents": ["Europe", "Asie", "Amérique du Nord", "Amérique du Sud", "Afrique", "Océanie"],
+      "categories": ["plage", "ville", "nature", "culture", "aventure", "gastronomie", "romantique", "luxe", "shopping", "désert", "spiritualité"],
+      "priceRanges": [
+        { "label": "Économique", "min": 0, "max": 75 },
+        { "label": "Moyen", "min": 75, "max": 150 },
+        { "label": "Premium", "min": 150, "max": 300 },
+        { "label": "Luxe", "min": 300, "max": 9999 }
+      ],
+      "durations": [
+        { "label": "Weekend", "days": [2, 3] },
+        { "label": "1 semaine", "days": [5, 7] },
+        { "label": "2 semaines", "days": [10, 14] },
+        { "label": "Long séjour", "days": [15, 30] }
+      ],
+      "seasons": ["printemps", "été", "automne", "hiver"]
+    }
+  }

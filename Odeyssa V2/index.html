@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OdysseyIA - Connexion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="js/auth-check.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .auth-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: 1000px;
+      width: 100%;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+    }
+
+    .auth-card {
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .logo-section {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .logo {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #2a7f8e;
+      margin-bottom: 0.5rem;
+    }
+
+    .logo span {
+      background: linear-gradient(45deg, #60a5fa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .tagline {
+      color: #6b7280;
+      font-size: 1rem;
+    }
+
+    .auth-form h2 {
+      margin-bottom: 1.5rem;
+      color: #1f2937;
+      font-size: 1.8rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.875rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #2a7f8e;
+      box-shadow: 0 0 0 3px rgba(42, 127, 142, 0.1);
+    }
+
+    .form-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .remember-me {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .remember-me input[type="checkbox"] {
+      width: auto;
+    }
+
+    .forgot-password {
+      color: #2a7f8e;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .forgot-password:hover {
+      text-decoration: underline;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.875rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 1rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2a7f8e, #1d5c66);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(42, 127, 142, 0.3);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-demo {
+      background: #f8fafc;
+      color: #475569;
+      border: 2px solid #e2e8f0;
+      padding: 0.5rem 1rem;
+      margin: 0.25rem;
+      font-size: 0.9rem;
+      width: auto;
+    }
+
+    .btn-demo:hover {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+    }
+
+    .auth-links {
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .auth-links a {
+      color: #2a7f8e;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .auth-links a:hover {
+      text-decoration: underline;
+    }
+
+    .demo-accounts {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .demo-accounts p {
+      margin-bottom: 1rem;
+      color: #6b7280;
+      font-size: 0.9rem;
+    }
+
+    .demo-buttons {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .auth-visual {
+      background: linear-gradient(135deg, #2a7f8e, #1d5c66);
+      color: white;
+      padding: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-visual::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 50%);
+      animation: float 20s infinite linear;
+    }
+
+    @keyframes float {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .visual-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .visual-content h3 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .visual-content p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+    }
+
+    .features-preview {
+      margin-top: 2rem;
+    }
+
+    .feature-item {
+      padding: 0.75rem;
+      margin: 0.5rem 0;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .loading {
+      position: relative;
+    }
+
+    .loading::after {
+      content: '';
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      border: 2px solid #e5e7eb;
+      border-top: 2px solid #2a7f8e;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: translateY(-50%) rotate(0deg); }
+      100% { transform: translateY(-50%) rotate(360deg); }
+    }
+
+    .error-message {
+      background: #fee2e2;
+      color: #dc2626;
+      padding: 0.75rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      border: 1px solid #fca5a5;
+      font-size: 0.9rem;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes fadeOut {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(-10px); }
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    
+    @keyframes slideInRight {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      .auth-container {
+        grid-template-columns: 1fr;
+        margin: 1rem;
+      }
+      
+      .auth-visual {
+        display: none;
+      }
+      
+      .auth-card {
+        padding: 2rem;
+      }
+      
+      .demo-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="logo-section">
+        <div class="logo">Odyssey<span>IA</span></div>
+        <p class="tagline">Voyagez intelligent, voyagez personnalisé</p>
+      </div>
+      
+      <form class="auth-form" id="loginForm">
+        <h2>Connexion</h2>
+        
+        <div id="errorContainer"></div>
+        
+        <div class="form-group">
+          <label for="email">Adresse e-mail</label>
+          <input type="email" id="email" placeholder="votre@email.com" required autocomplete="email">
+        </div>
+        
+        <div class="form-group">
+          <label for="password">Mot de passe</label>
+          <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+        
+        <div class="form-options">
+          <div class="remember-me">
+            <input type="checkbox" id="rememberMe" checked>
+            <label for="rememberMe">Se souvenir de moi</label>
+          </div>
+          <a href="#" class="forgot-password">Mot de passe oublié ?</a>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" id="loginBtn">
+          Se connecter
+        </button>
+        
+        <div class="auth-links">
+          <p>Pas encore de compte ? <a href="inscription.html">Créer un compte</a></p>
+        </div>
+      </form>
+      
+      <div class="demo-accounts">
+        <p>Comptes de démonstration :</p>
+        <div class="demo-buttons">
+          <button onclick="fillDemo('user')" class="btn btn-demo">👤 Utilisateur</button>
+          <button onclick="fillDemo('admin')" class="btn btn-demo">🔧 Admin</button>
+          <button onclick="quickLogin('user')" class="btn btn-demo">⚡ Connexion rapide</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="auth-visual">
+      <div class="visual-content">
+        <h3>Découvrez le voyage intelligent</h3>
+        <p>IA personnalisée • Collaboration • Réservation simplifiée</p>
+        <div class="features-preview">
+          <div class="feature-item">🤖 IA Conversationnelle</div>
+          <div class="feature-item">🗺️ Cartes Interactives</div>
+          <div class="feature-item">👥 Planning Collaboratif</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    class LoginManager {
+      constructor() {
+        this.initEventListeners();
+        this.checkExistingAuth();
+        this.handleRedirect();
+      }
+
+      initEventListeners() {
+        const loginForm = document.getElementById('loginForm');
+        if (loginForm) {
+          loginForm.addEventListener('submit', (e) => this.handleLogin(e));
+        }
+
+        // Connexion automatique si Entrée pressée
+        document.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter' && document.activeElement.type !== 'submit') {
+            this.handleLogin(e);
+          }
+        });
+      }
+
+      checkExistingAuth() {
+        // Si déjà connecté, rediriger vers l'accueil
+        if (localStorage.getItem('isLoggedIn') === 'true') {
+          window.location.href = 'accueil.html';
+        }
+      }
+
+      handleRedirect() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const redirect = urlParams.get('redirect');
+        if (redirect) {
+          this.showInfo(`Vous devez être connecté pour accéder à ${redirect}`);
+        }
+      }
+
+      async handleLogin(e) {
+        e.preventDefault();
+        
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const rememberMe = document.getElementById('rememberMe').checked;
+        
+        if (!this.validateForm(email, password)) {
+          return;
+        }
+
+        this.setLoading(true);
+
+        // Simuler un délai réseau pour réalisme
+        setTimeout(() => {
+          if (this.authenticate(email, password)) {
+            this.onLoginSuccess(email, rememberMe);
+          } else {
+            this.onLoginError('Email ou mot de passe incorrect');
+          }
+          this.setLoading(false);
+        }, 1000);
+      }
+
+      validateForm(email, password) {
+        this.clearErrors();
+
+        if (!email || !password) {
+          this.showError('Veuillez remplir tous les champs');
+          return false;
+        }
+
+        if (!this.isValidEmail(email)) {
+          this.showError('Veuillez entrer une adresse email valide');
+          return false;
+        }
+
+        return true;
+      }
+
+      authenticate(email, password) {
+        const demoAccounts = {
+          'user@odysseyia.com': 'user123',
+          'admin@odysseyia.com': 'admin123',
+          'demo@demo.com': 'demo',
+          'test@test.com': 'test'
+        };
+
+        if (demoAccounts[email] === password) {
+          return true;
+        }
+
+        // Vérifier les utilisateurs inscrits
+        const registeredUsers = JSON.parse(localStorage.getItem('utilisateurs')) || [];
+        const user = registeredUsers.find(u => u.email === email && u.password === password);
+        
+        return !!user;
+      }
+
+      onLoginSuccess(email, rememberMe) {
+        // Sauvegarder les données de connexion
+        localStorage.setItem('isLoggedIn', 'true');
+        localStorage.setItem('userEmail', email);
+        localStorage.setItem('userRole', email.includes('admin') ? 'admin' : 'user');
+        localStorage.setItem('loginTime', new Date().toISOString());
+
+        if (rememberMe) {
+          localStorage.setItem('rememberUser', 'true');
+        }
+
+        this.showSuccess('Connexion réussie ! Redirection...');
+
+        // Redirection après 1 seconde
+        setTimeout(() => {
+          const urlParams = new URLSearchParams(window.location.search);
+          const redirect = urlParams.get('redirect');
+          
+          if (redirect) {
+            window.location.href = redirect;
+          } else {
+            window.location.href = 'accueil.html';
+          }
+        }, 1000);
+      }
+
+      onLoginError(message) {
+        this.showError(message);
+        
+        // Secouer le formulaire pour indiquer l'erreur
+        const form = document.getElementById('loginForm');
+        form.style.animation = 'shake 0.5s';
+        setTimeout(() => {
+          form.style.animation = '';
+        }, 500);
+      }
+
+      setLoading(loading) {
+        const loginBtn = document.getElementById('loginBtn');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+
+        if (loading) {
+          loginBtn.disabled = true;
+          loginBtn.textContent = 'Connexion...';
+          loginBtn.classList.add('loading');
+          emailInput.disabled = true;
+          passwordInput.disabled = true;
+        } else {
+          loginBtn.disabled = false;
+          loginBtn.textContent = 'Se connecter';
+          loginBtn.classList.remove('loading');
+          emailInput.disabled = false;
+          passwordInput.disabled = false;
+        }
+      }
+
+      showError(message) {
+        this.showMessage(message, 'error');
+      }
+
+      showSuccess(message) {
+        this.showMessage(message, 'success');
+      }
+
+      showInfo(message) {
+        this.showMessage(message, 'info');
+      }
+
+      showMessage(message, type) {
+        const container = document.getElementById('errorContainer');
+        const messageDiv = document.createElement('div');
+        
+        const styles = {
+          error: 'background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5;',
+          success: 'background: #dcfce7; color: #16a34a; border: 1px solid #bbf7d0;',
+          info: 'background: #dbeafe; color: #2563eb; border: 1px solid #93c5fd;'
+        };
+
+        messageDiv.style.cssText = `
+          ${styles[type]}
+          padding: 0.75rem;
+          border-radius: 8px;
+          margin-bottom: 1rem;
+          font-size: 0.9rem;
+          animation: fadeInUp 0.3s ease;
+        `;
+        messageDiv.textContent = message;
+        
+        container.innerHTML = '';
+        container.appendChild(messageDiv);
+
+        // Auto-suppression après 5 secondes pour les erreurs
+        if (type === 'error') {
+          setTimeout(() => {
+            if (container.contains(messageDiv)) {
+              messageDiv.style.animation = 'fadeOut 0.3s ease';
+              setTimeout(() => messageDiv.remove(), 300);
+            }
+          }, 5000);
+        }
+      }
+
+      clearErrors() {
+        document.getElementById('errorContainer').innerHTML = '';
+      }
+
+      isValidEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+      }
+    }
+
+    // Fonctions globales pour les boutons de démo
+    function fillDemo(type) {
+      const emailField = document.getElementById('email');
+      const passwordField = document.getElementById('password');
+      
+      if (emailField && passwordField) {
+        if (type === 'user') {
+          emailField.value = 'user@odysseyia.com';
+          passwordField.value = 'user123';
+        } else if (type === 'admin') {
+          emailField.value = 'admin@odysseyia.com';
+          passwordField.value = 'admin123';
+        }
+        
+        // Ajouter un effet visuel
+        [emailField, passwordField].forEach(field => {
+          field.style.background = '#f0f9ff';
+          setTimeout(() => {
+            field.style.background = '';
+          }, 1000);
+        });
+      }
+    }
+
+    function quickLogin(type) {
+      const credentials = {
+        user: { email: 'user@odysseyia.com', password: 'user123' },
+        admin: { email: 'admin@odysseyia.com', password: 'admin123' }
+      };
+
+      if (credentials[type]) {
+        const { email, password } = credentials[type];
+        
+        // Connexion directe
+        localStorage.setItem('isLoggedIn', 'true');
+        localStorage.setItem('userEmail', email);
+        localStorage.setItem('userRole', type);
+        localStorage.setItem('loginTime', new Date().toISOString());
+        
+        // Notification
+        const toast = document.createElement('div');
+        toast.style.cssText = `
+          position: fixed;
+          top: 20px;
+          right: 20px;
+          background: #10b981;
+          color: white;
+          padding: 1rem 1.5rem;
+          border-radius: 8px;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+          z-index: 9999;
+          animation: slideInRight 0.3s ease;
+        `;
+        toast.textContent = `✅ Connexion rapide réussie !`;
+        document.body.appendChild(toast);
+        
+        // Redirection après 1 seconde
+        setTimeout(() => {
+          const urlParams = new URLSearchParams(window.location.search);
+          const redirect = urlParams.get('redirect');
+          window.location.href = redirect || 'accueil.html';
+        }, 1000);
+      }
+    }
+
+    // Initialisation
+    document.addEventListener('DOMContentLoaded', () => {
+      new LoginManager();
+      
+      // Pré-remplir si utilisateur se souvient
+      const rememberedUser = localStorage.getItem('rememberUser');
+      const userEmail = localStorage.getItem('userEmail');
+      
+      if (rememberedUser && userEmail && localStorage.getItem('isLoggedIn') !== 'true') {
+        document.getElementById('email').value = userEmail;
+        document.getElementById('rememberMe').checked = true;
+      }
+    });
+  </script>
+</body>
+</html>

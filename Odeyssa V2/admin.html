@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OdysseyIA - Administration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f3f4f6;
+      min-height: 100vh;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+    .navbar {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .navbar-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: white;
+      text-decoration: none;
+    }
+    .logo span {
+      background: linear-gradient(45deg, #60a5fa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+    .admin-container {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+    .admin-header {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      margin-bottom: 2rem;
+    }
+    .admin-header h1 {
+      font-size: 2.5rem;
+      color: #1f2937;
+      margin-bottom: 0.5rem;
+    }
+    .admin-header p {
+      color: #6b7280;
+      font-size: 1.1rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .stat-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+    }
+    .stat-card .icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .stat-card.users .icon { background: #dbeafe; color: #3b82f6; }
+    .stat-card.bookings .icon { background: #d1fae5; color: #10b981; }
+    .stat-card.revenue .icon { background: #fef3c7; color: #f59e0b; }
+    .stat-card.collaborations .icon { background: #ede9fe; color: #8b5cf6; }
+    .stat-value {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .stat-label {
+      color: #6b7280;
+      font-size: 1rem;
+    }
+    .stat-change {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-top: 1rem;
+    }
+    .stat-change.positive {
+      background: #d1fae5;
+      color: #065f46;
+    }
+    .stat-change.negative {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .admin-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .admin-section {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      overflow: hidden;
+    }
+    .section-header {
+      background: #f9fafb;
+      padding: 1.5rem;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .section-header h2 {
+      font-size: 1.25rem;
+      color: #1f2937;
+    }
+    .btn {
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #2563eb;
+    }
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #4b5563;
+    }
+    .btn-secondary:hover {
+      background: #d1d5db;
+    }
+    .btn-danger {
+      background: #ef4444;
+      color: white;
+    }
+    .btn-danger:hover {
+      background: #dc2626;
+    }
+    .table-container {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th {
+      background: #f9fafb;
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+      color: #4b5563;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    td {
+      padding: 1rem;
+      border-top: 1px solid #e5e7eb;
+    }
+    tr:hover {
+      background: #f9fafb;
+    }
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      margin-right: 1rem;
+    }
+    .user-info {
+      display: flex;
+      align-items: center;
+    }
+    .status {
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .status.active {
+      background: #d1fae5;
+      color: #065f46;
+    }
+    .status.pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .status.inactive {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .actions button {
+      padding: 0.25rem 0.5rem;
+      font-size: 0.75rem;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal.active {
+      display: flex;
+    }
+    .modal-content {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 500px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .modal-header h3 {
+      font-size: 1.5rem;
+      color: #1f2937;
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: #6b7280;
+      cursor: pointer;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #374151;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .chart-container {
+      padding: 1.5rem;
+      height: 300px;
+    }
+    .activity-list {
+      padding: 1rem;
+    }
+    .activity-item {
+      display: flex;
+      align-items: center;
+      padding: 1rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .activity-item:last-child {
+      border-bottom: none;
+    }
+    .activity-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 1rem;
+      font-size: 1.25rem;
+    }
+    .activity-icon.user { background: #dbeafe; color: #3b82f6; }
+    .activity-icon.booking { background: #d1fae5; color: #10b981; }
+    .activity-icon.collab { background: #ede9fe; color: #8b5cf6; }
+    .activity-details {
+      flex: 1;
+    }
+    .activity-title {
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+    .activity-time {
+      font-size: 0.875rem;
+      color: #6b7280;
+    }
+    @media (max-width: 1200px) {
+      .admin-content {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .admin-header h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-content">
+      <div class="logo">Odyssey<span>IA</span></div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="accueil.html">Accueil</a></li>
+          <li><a href="recommandations.html">Recommandations</a></li>
+          <li><a href="reservation.html">Réservation</a></li>
+          <li><a href="collaboration.html">Collaboration</a></li>
+          <li><a href="profil.html">Profil</a></li>
+          <li><a href="admin.html" class="active">Admin</a></li>
+          <li><a href="#" onclick="logout()">Déconnexion</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="admin-container">
+    <div class="admin-header">
+      <h1>Tableau de bord administrateur</h1>
+      <p>Bienvenue dans l'espace d'administration d'OdysseyIA</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card users">
+        <div class="icon">👥</div>
+        <div class="stat-value">1,247</div>
+        <div class="stat-label">Utilisateurs actifs</div>
+        <span class="stat-change positive">+12% ce mois</span>
+      </div>
+      <div class="stat-card bookings">
+        <div class="icon">✈️</div>
+        <div class="stat-value">385</div>
+        <div class="stat-label">Réservations ce mois</div>
+        <span class="stat-change positive">+28% vs mois dernier</span>
+      </div>
+      <div class="stat-card revenue">
+        <div class="icon">💰</div>
+        <div class="stat-value">42.5k€</div>
+        <div class="stat-label">Revenus mensuels</div>
+        <span class="stat-change positive">+15% vs objectif</span>
+      </div>
+      <div class="stat-card collaborations">
+        <div class="icon">🤝</div>
+        <div class="stat-value">89</div>
+        <div class="stat-label">Collaborations actives</div>
+        <span class="stat-change negative">-5% cette semaine</span>
+      </div>
+    </div>
+
+    <div class="admin-content">
+      <div class="admin-section">
+        <div class="section-header">
+          <h2>Gestion des utilisateurs</h2>
+          <button class="btn btn-primary" onclick="openModal('addUser')">+ Ajouter</button>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Utilisateur</th>
+                <th>Statut</th>
+                <th>Rôle</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersTable">
+              <tr>
+                <td>
+                  <div class="user-info">
+                    <div class="user-avatar">JD</div>
+                    <div>
+                      <div>Jean Dupont</div>
+                      <div style="font-size: 0.875rem; color: #6b7280;">jean.dupont@email.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="status active">Actif</span></td>
+                <td>Utilisateur</td>
+                <td>
+                  <div class="actions">
+                    <button class="btn btn-secondary" onclick="editUser('1')">Modifier</button>
+                    <button class="btn btn-danger" onclick="deleteUser('1')">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="user-info">
+                    <div class="user-avatar">ML</div>
+                    <div>
+                      <div>Marie Laurent</div>
+                      <div style="font-size: 0.875rem; color: #6b7280;">marie.laurent@email.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="status active">Actif</span></td>
+                <td>Premium</td>
+                <td>
+                  <div class="actions">
+                    <button class="btn btn-secondary" onclick="editUser('2')">Modifier</button>
+                    <button class="btn btn-danger" onclick="deleteUser('2')">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="user-info">
+                    <div class="user-avatar">PB</div>
+                    <div>
+                      <div>Pierre Bernard</div>
+                      <div style="font-size: 0.875rem; color: #6b7280;">pierre.bernard@email.com</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="status pending">En attente</span></td>
+                <td>Utilisateur</td>
+                <td>
+                  <div class="actions">
+                    <button class="btn btn-secondary" onclick="editUser('3')">Modifier</button>
+                    <button class="btn btn-danger" onclick="deleteUser('3')">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <div class="section-header">
+          <h2>Activité récente</h2>
+          <a href="#" class="btn btn-secondary">Voir tout</a>
+        </div>
+        <div class="activity-list">
+          <div class="activity-item">
+            <div class="activity-icon user">👤</div>
+            <div class="activity-details">
+              <div class="activity-title">Nouvel utilisateur inscrit</div>
+              <div class="activity-time">Sophie Martin - Il y a 2 heures</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon booking">✈️</div>
+            <div class="activity-details">
+              <div class="activity-title">Nouvelle réservation</div>
+              <div class="activity-time">Vol Paris-Tokyo - Il y a 3 heures</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon collab">🤝</div>
+            <div class="activity-details">
+              <div class="activity-title">Collaboration créée</div>
+              <div class="activity-time">Voyage Bali 2025 - Il y a 5 heures</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon booking">✈️</div>
+            <div class="activity-details">
+              <div class="activity-title">Réservation annulée</div>
+              <div class="activity-time">Vol Lyon-New York - Il y a 8 heures</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon user">👤</div>
+            <div class="activity-details">
+              <div class="activity-title">Mise à jour profil</div>
+              <div class="activity-time">Jean Dupont - Il y a 1 jour</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-content" style="margin-top: 2rem;">
+      <div class="admin-section" style="grid-column: 1 / -1;">
+        <div class="section-header">
+          <h2>Gestion des réservations</h2>
+          <button class="btn btn-primary" onclick="exportData()">Exporter CSV</button>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Client</th>
+                <th>Destination</th>
+                <th>Date départ</th>
+                <th>Montant</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsTable">
+              <tr>
+                <td>#B001</td>
+                <td>Jean Dupont</td>
+                <td>Tokyo, Japon</td>
+                <td>15/03/2025</td>
+                <td>1,250€</td>
+                <td><span class="status active">Confirmé</span></td>
+                <td>
+                  <div class="actions">
+                    <button class="btn btn-secondary" onclick="viewBooking('B001')">Détails</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>#B002</td>
+                <td>Marie Laurent</td>
+                <td>Bali, Indonésie</td>
+                <td>22/04/2025</td>
+                <td>890€</td>
+                <td><span class="status pending">En attente</span></td>
+                <td>
+                  <div class="actions">
+                    <button class="btn btn-secondary" onclick="viewBooking('B002')">Détails</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>#B003</td>
+                <td>Pierre Bernard</td>
+                <td>New York, USA</td>
+                <td>10/05/2025</td>
+                <td>1,560€</td>
+                <td><span class="status active">Confirmé</span></td>
+                <td>
+                  <div class="actions">
+                    <button class="btn btn-secondary" onclick="viewBooking('B003')">Détails</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Ajout/Modification Utilisateur -->
+  <div id="userModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Ajouter un utilisateur</h3>
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+      <form id="userForm">
+        <div class="form-group">
+          <label for="userName">Nom complet</label>
+          <input type="text" id="userName" required>
+        </div>
+        <div class="form-group">
+          <label for="userEmail">Email</label>
+          <input type="email" id="userEmail" required>
+        </div>
+        <div class="form-group">
+          <label for="userRole">Rôle</label>
+          <select id="userRole" required>
+            <option value="user">Utilisateur</option>
+            <option value="premium">Premium</option>
+            <option value="admin">Administrateur</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="userStatus">Statut</label>
+          <select id="userStatus" required>
+            <option value="active">Actif</option>
+            <option value="pending">En attente</option>
+            <option value="inactive">Inactif</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal()">Annuler</button>
+          <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Vérification des droits d'accès
+    document.addEventListener('DOMContentLoaded', function() {
+      const userRole = localStorage.getItem('userRole');
+      const isLoggedIn = localStorage.getItem('isLoggedIn');
+      
+      if (!isLoggedIn || userRole !== 'admin') {
+        alert('Accès non autorisé. Vous devez être administrateur.');
+        window.location.href = 'accueil.html';
+      }
+    });
+
+    // Gestion des modals
+    function openModal(type) {
+      const modal = document.getElementById('userModal');
+      const title = document.getElementById('modalTitle');
+      
+      if (type === 'addUser') {
+        title.textContent = 'Ajouter un utilisateur';
+        document.getElementById('userForm').reset();
+      }
+      
+      modal.classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('userModal').classList.remove('active');
+    }
+
+    // Fermer le modal en cliquant à l'extérieur
+    window.onclick = function(event) {
+      const modal = document.getElementById('userModal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+
+    // Gestion du formulaire
+    document.getElementById('userForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const userName = document.getElementById('userName').value;
+      const userEmail = document.getElementById('userEmail').value;
+      const userRole = document.getElementById('userRole').value;
+      const userStatus = document.getElementById('userStatus').value;
+      
+      // Simulation d'ajout d'utilisateur
+      console.log('Nouvel utilisateur:', { userName, userEmail, userRole, userStatus });
+      
+      // Afficher un message de succès
+      alert('Utilisateur ajouté avec succès!');
+      
+      // Fermer le modal
+      closeModal();
+      
+      // Ici, vous pouvez ajouter le code pour envoyer les données au serveur
+      // et actualiser le tableau des utilisateurs
+    });
+
+    // Fonctions pour les actions
+    function editUser(userId) {
+      openModal('editUser');
+      document.getElementById('modalTitle').textContent = 'Modifier l\'utilisateur';
+      // Ici, vous pouvez charger les données de l'utilisateur
+    }
+
+    function deleteUser(userId) {
+      if (confirm('Êtes-vous sûr de vouloir supprimer cet utilisateur?')) {
+        // Simulation de suppression
+        console.log('Suppression utilisateur:', userId);
+        alert('Utilisateur supprimé avec succès!');
+        // Actualiser le tableau
+      }
+    }
+
+    function viewBooking(bookingId) {
+      // Afficher les détails de la réservation
+      alert('Détails de la réservation ' + bookingId);
+    }
+
+    function exportData() {
+      // Simulation d'export CSV
+      alert('Export des données en cours...');
+    }
+
+    function logout() {
+      if (confirm('Êtes-vous sûr de vouloir vous déconnecter?')) {
+        localStorage.removeItem('isLoggedIn');
+        localStorage.removeItem('userEmail');
+        localStorage.removeItem('userRole');
+        window.location.href = 'index.html';
+      }
+    }
+
+    // Mise à jour dynamique des statistiques
+    function updateStats() {
+      // Simulation de mise à jour des statistiques
+      const stats = {
+        users: Math.floor(Math.random() * 50) + 1200,
+        bookings: Math.floor(Math.random() * 20) + 370,
+        revenue: (Math.random() * 5 + 40).toFixed(1),
+        collaborations: Math.floor(Math.random() * 10) + 85
+      };
+      
+      // Mettre à jour l'interface
+      document.querySelector('.stat-card.users .stat-value').textContent = stats.users.toLocaleString();
+      document.querySelector('.stat-card.bookings .stat-value').textContent = stats.bookings;
+      document.querySelector('.stat-card.revenue .stat-value').textContent = stats.revenue + 'k€';
+      document.querySelector('.stat-card.collaborations .stat-value').textContent = stats.collaborations;
+    }
+
+    // Actualiser les stats toutes les 30 secondes
+    setInterval(updateStats, 30000);
+  </script>
+</body>
+</html>
+
+    

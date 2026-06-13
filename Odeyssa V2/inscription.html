@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OdysseyIA - Inscription</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .form-container {
+      max-width: 500px;
+      margin: 5rem auto;
+      padding: 2rem;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    .form-container button {
+      width: 100%;
+      padding: 1rem;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .form-container button:hover {
+      background-color: #0056b3;
+    }
+
+    .message {
+      text-align: center;
+      color: green;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">Odyssey<span>IA</span></div>
+    <nav>
+      <ul>
+        <li><a href="accueil.html">Accueil</a></li>
+        <li><a href="index.html">Connexion</a></li>
+        <li><a href="inscription.html" class="active">Inscription</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="form-container">
+      <h2>Créer un compte</h2>
+      <form id="formInscription">
+        <div class="form-group">
+          <label for="prenom">Prénom</label>
+          <input type="text" id="prenom" required />
+        </div>
+        <div class="form-group">
+          <label for="nom">Nom</label>
+          <input type="text" id="nom" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Adresse e-mail</label>
+          <input type="email" id="email" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Mot de passe</label>
+          <input type="password" id="password" required />
+        </div>
+        <button type="submit">S'inscrire</button>
+        <div class="message" id="msgSuccess"></div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById("formInscription").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const prenom = document.getElementById("prenom").value;
+      const nom = document.getElementById("nom").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      const utilisateur = {
+        prenom,
+        nom,
+        email,
+        password
+      };
+
+      // Sauvegarde dans localStorage
+      let utilisateurs = JSON.parse(localStorage.getItem("utilisateurs")) || [];
+      
+      // Vérifie si l’email est déjà utilisé
+      const emailExiste = utilisateurs.some(u => u.email === email);
+      if (emailExiste) {
+        document.getElementById("msgSuccess").textContent = "Email déjà utilisé.";
+        document.getElementById("msgSuccess").style.color = "red";
+        return;
+      }
+
+      utilisateurs.push(utilisateur);
+      localStorage.setItem("utilisateurs", JSON.stringify(utilisateurs));
+
+      // Message de succès
+      document.getElementById("msgSuccess").textContent = "Inscription réussie ! Redirection...";
+      document.getElementById("msgSuccess").style.color = "green";
+
+      // Redirection
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 2000);
+    });
+  </script>
+</body>
+</html>

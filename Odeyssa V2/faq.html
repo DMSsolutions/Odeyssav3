@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OdysseyIA - FAQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+    .navbar {
+      background: white;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #1f2937;
+      text-decoration: none;
+    }
+    .logo span {
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #4b5563;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: #f3f4f6;
+      color: #667eea;
+    }
+    .hero-section {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: #1f2937;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .hero-section h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-section p {
+      font-size: 1.2rem;
+      color: #6b7280;
+      margin-bottom: 2rem;
+    }
+    .search-box {
+      max-width: 600px;
+      margin: 0 auto 4rem;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 1rem 3rem 1rem 1.5rem;
+      font-size: 1rem;
+      border: 2px solid #e5e7eb;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+    .search-box input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    .search-box button {
+      position: absolute;
+      right: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .search-box button:hover {
+      transform: translateY(-50%) scale(1.05);
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .faq-categories {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+    .category-btn {
+      padding: 0.75rem 1.5rem;
+      border: 2px solid #e5e7eb;
+      background: white;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      color: #6b7280;
+    }
+    .category-btn:hover {
+      border-color: #667eea;
+      color: #667eea;
+    }
+    .category-btn.active {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border-color: transparent;
+    }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+    .faq-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+    }
+    .faq-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .faq-question {
+      padding: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: #1f2937;
+      background: #f9fafb;
+      transition: all 0.3s ease;
+    }
+    .faq-question:hover {
+      background: #f3f4f6;
+    }
+    .faq-card.active .faq-question {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+    }
+    .faq-arrow {
+      transition: transform 0.3s ease;
+      font-size: 1.25rem;
+    }
+    .faq-card.active .faq-arrow {
+      transform: rotate(180deg);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      background: white;
+    }
+    .faq-card.active .faq-answer {
+      max-height: 500px;
+    }
+    .faq-answer-content {
+      padding: 1.5rem;
+      color: #4b5563;
+      line-height: 1.8;
+    }
+    .faq-answer-content ul {
+      margin: 1rem 0;
+      padding-left: 1.5rem;
+    }
+    .faq-answer-content li {
+      margin-bottom: 0.5rem;
+    }
+    .stats-section {
+      background: white;
+      padding: 4rem 0;
+      margin: 4rem 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+    .stat-item h3 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    .stat-item p {
+      color: #6b7280;
+    }
+    .contact-section {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 4rem 2rem;
+      border-radius: 20px;
+      text-align: center;
+      margin: 4rem 0;
+    }
+    .contact-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .contact-section p {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+    .contact-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .contact-btn {
+      background: white;
+      color: #667eea;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .contact-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    .footer {
+      background: #1f2937;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 4rem;
+    }
+    .popular-tag {
+      display: inline-block;
+      background: #fef3c7;
+      color: #d97706;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-left: 0.5rem;
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-section h1 {
+        font-size: 2rem;
+      }
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .contact-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-content">
+      <div class="logo">Odyssey<span>IA</span></div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="accueil.html">Accueil</a></li>
+          <li><a href="recommandations.html">Recommandations</a></li>
+          <li><a href="reservation.html">Réservation</a></li>
+          <li><a href="collaboration.html">Collaboration</a></li>
+          <li><a href="faq.html" class="active">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#" onclick="logout()" id="logoutLink" style="display: none;">Déconnexion</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-section">
+    <h1>Centre d'aide OdysseyIA</h1>
+    <p>Trouvez rapidement des réponses à toutes vos questions</p>
+    
+    <div class="search-box">
+      <input type="text" placeholder="Rechercher une question..." id="searchInput">
+      <button onclick="searchFAQ()">Rechercher</button>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="faq-categories">
+      <button class="category-btn active" onclick="filterCategory('all')">Toutes</button>
+      <button class="category-btn" onclick="filterCategory('general')">Général</button>
+      <button class="category-btn" onclick="filterCategory('reservation')">Réservations</button>
+      <button class="category-btn" onclick="filterCategory('payment')">Paiement</button>
+      <button class="category-btn" onclick="filterCategory('ia')">Assistant IA</button>
+      <button class="category-btn" onclick="filterCategory('collaboration')">Collaboration</button>
+      <button class="category-btn" onclick="filterCategory('account')">Compte</button>
+    </div>
+
+    <div class="faq-grid" id="faqGrid">
+      <!-- Questions Générales -->
+      <div class="faq-card" data-category="general">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          Qu'est-ce qu'OdysseyIA ?
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-content">
+            OdysseyIA est une plateforme innovante de planification de voyages qui utilise l'intelligence artificielle pour créer des expériences personnalisées. Notre système analyse vos préférences, votre budget et vos contraintes pour vous proposer des itinéraires sur mesure et des recommandations adaptées à vos besoins.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-card" data-category="general">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          Comment fonctionne l'IA d'OdysseyIA ?
+          <span class="popular-tag">Populaire</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-content">
+            Notre IA utilise des algorithmes d'apprentissage automatique pour :
+            <ul>
+              <li>Analyser vos préférences de voyage et historique</li>
+              <li>Comparer des milliers de destinations et activités</li>
+              <li>Créer des itinéraires optimisés selon vos critères</li>
+              <li>S'adapter en temps réel à vos modifications</li>
+              <li>Apprendre de vos choix pour améliorer ses suggestions</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Réservations -->
+      <div class="faq-card" data-category="reservation">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          Puis-je annuler ma réservation ?
+          <span class="popular-tag">Populaire</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-content">
+            Les conditions d'annulation dépendent du type de réservation et du prestataire :
+            <ul>
+              <li><strong>Vols :</strong> Selon la politique de la compagnie aérienne</li>
+              <li><strong>Hôtels :</strong> Généralement gratuit jusqu'à 24-48h avant</li>
+              <li><strong>Activités :</strong> Variable selon le prestataire</li>
+            </ul>
+            Consultez les détails dans votre espace "Mes réservations" ou contactez notre support.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-card" data-category="reservation">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          Comment modifier ma réservation ?
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-content">
+            Pour modifier votre réservation :
+            <ul>
+              <li>Connectez-vous à votre compte</li>
+              <li>Accédez à "Mes réservations"</li>
+              <li>Sélectionnez la réservation à modifier</li>
+              <li>Cliquez sur "Modifier" et suivez les instructions</li>
+            </ul>
+            Notez que des frais de modification peuvent s'appliquer selon les conditions du prestataire.
+          </div>
+        </div>
+      </div>
+
+      <!-- Paiement -->
+      <div class="faq-card" data-category="payment">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          Quels moyens de paiement acceptez-vous ?
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-content">
+            Nous acceptons les moyens de paiement suivants :
+            <ul>
+              <li>Cartes bancaires (Visa, Mastercard, American Express)</li>
+              <li>PayPal</li>
+              <li>Apple Pay et Google Pay</li>
+              <li>Virements bancaires pour les réservations de groupe</li>
+            </ul>
+            Tous les paiements sont sécurisés avec un cryptage SSL 256 bits.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-card" data-category="payment">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          Les paiements sont-ils sécurisés ?
+          <span class="popular-tag">Populaire</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-content">
+            Oui, absolument ! Nous utilisons les technologies de sécurité les plus avancées :
+            <ul>
+              <li>Cryptage SSL 256 bits pour toutes les transactions</li>
+              <li>Conformité PCI-DSS niveau 1</li>
+              <li>Authentification 3D Secure</li>
+              <li>Aucun stockage de données bancaires sur nos serveurs</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Assistant IA -->
+      <div class="faq-card" data-category="ia">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          Comment utiliser l'assistant IA ?
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-content">
+            L'assistant IA est disponible 24/7 pour vous aider :
+            <ul>
+              <li>Cliquez sur l'icône de chat en bas à droite</li>
+              <li>Posez votre question en langage naturel</li>
+              <li>L'IA analysera votre demande et proposera des solutions</li>
+              <li>Vous pouvez affiner les résultats avec des questions supplémentaires</li>
+            </ul>
+            Plus vous l'utilisez, plus il apprend vos préférences !
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-card" data-category="ia">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          L'IA peut-elle créer un itinéraire complet ?
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-content">
+            Oui ! Notre IA peut créer des itinéraires détaillés incluant :
+            <ul>
+              <li>Suggestions de vols optimisés</li>
+              <li>Hébergements adaptés à votre budget</li>
+              <li>Activités selon vos centres d'intérêt</li>
+              <li>Restaurants recommandés</li>
+              <li>Planning jour par jour avec temps de transport</li>
+            </ul>
+            Indiquez simplement votre destination, dates et préférences.
+          </div>
+        </div>
+      </div>
+
+      <!-- Collaboration -->
+      <div class="faq-card" data-category="collaboration">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          Comment inviter des amis à collaborer ?
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-content">
+            Pour créer un voyage collaboratif :
+            <ul>
+              <li>Accédez à l'espace "Collaboration"</li>
+              <li>Cliquez sur "Créer un nouveau voyage"</li>
+              <li>Ajoutez les emails de vos compagnons</li>
+              <li>Ils recevront une invitation à rejoindre</li>
+              <li>Vous pourrez ensuite planifier ensemble en temps réel</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-card" data-category="collaboration">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          Comment fonctionne le vote collaboratif ?
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-content">
+            Le système de vote permet à tous les participants de s'exprimer :
+            <ul>
+              <li>Chaque membre peut proposer des destinations/activités</li>
+              <li>Tous peuvent voter pour leurs options préférées</li>
+              <li>Les résultats sont visibles en temps réel</li>
+              <li>L'IA suggère des compromis basés sur les votes</li>
+              <li>La décision finale reste collaborative</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compte -->
+      <div class="faq-card" data-category="account">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          Comment créer un compte ?
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-content">
+            Créer un compte est simple et gratuit :
+            <ul>
+              <li>Cliquez sur "S'inscrire" en haut de la page</li>
+              <li>Entrez votre email et créez un mot de passe</li>
+              <li>Confirmez votre email via le lien envoyé</li>
+              <li>Complétez votre profil (optionnel)</li>
+              <li>Commencez à planifier vos voyages !</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-card" data-category="account">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          Qu'est-ce que l'abonnement Premium ?
+          <span class="popular-tag">Populaire</span>
+          <span class="faq-arrow">▼</span>
+        </div>
+        <div class="faq-answer">
+          <div class="faq-answer-content">
+            L'abonnement Premium (9,99€/mois) offre :
+            <ul>
+              <li>Recommandations IA illimitées</li>
+              <li>Planification collaborative avancée</li>
+              <li>Support prioritaire 24/7</li>
+              <li>Réductions exclusives jusqu'à 20%</li>
+              <li>Accès anticipé aux nouvelles fonctionnalités</li>
+              <li>Export PDF de vos itinéraires</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="stats-section">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <h3>98%</h3>
+          <p>Satisfaction client</p>
+        </div>
+        <div class="stat-item">
+          <h3>24/7</h3>
+          <p>Support disponible</p>
+        </div>
+        <div class="stat-item">
+          <h3>1M+</h3>
+          <p>Voyageurs satisfaits</p>
+        </div>
+        <div class="stat-item">
+          <h3>150+</h3>
+          <p>Destinations</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section">
+      <h2>Vous n'avez pas trouvé votre réponse ?</h2>
+      <p>Notre équipe est là pour vous aider</p>
+      <div class="contact-buttons">
+        <a href="contact.html" class="contact-btn">
+          <span>✉️</span>
+          Nous contacter
+        </a>
+        <a href="ia.html" class="contact-btn">
+          <span>🤖</span>
+          Demander à l'IA
+        </a>
+        <a href="tel:+33123456789" class="contact-btn">
+          <span>📞</span>
+          01 23 45 67 89
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2025 OdysseyIA - Tous droits réservés</p>
+  </footer>
+
+  <script>
+    // Gestion de la connexion
+    document.addEventListener('DOMContentLoaded', function() {
+      if (localStorage.getItem('isLoggedIn') === 'true') {
+        const logoutLink = document.getElementById('logoutLink');
+        if (logoutLink) {
+          logoutLink.style.display = 'block';
+        }
+      }
+    });
+
+    // Toggle FAQ
+    function toggleFAQ(element) {
+      const card = element.parentElement;
+      const wasActive = card.classList.contains('active');
+      
+      // Fermer toutes les FAQ
+      document.querySelectorAll('.faq-card').forEach(item => {
+        item.classList.remove('active');
+      });
+      
+      // Ouvrir celle cliquée si elle était fermée
+      if (!wasActive) {
+        card.classList.add('active');
+      }
+    }
+
+    // Filtrer par catégorie
+    function filterCategory(category) {
+      // Mettre à jour les boutons
+      document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      
+      // Filtrer les FAQ
+      const cards = document.querySelectorAll('.faq-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Recherche FAQ
+    function searchFAQ() {
+      const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.faq-card');
+      
+      cards.forEach(card => {
+        const question = card.querySelector('.faq-question').textContent.toLowerCase();
+        const answer = card.querySelector('.faq-answer-content').textContent.toLowerCase();
+        
+        if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Recherche en temps réel
+    document.getElementById('searchInput').addEventListener('input', searchFAQ);
+
+    // Déconnexion
+    function logout() {
+      if (confirm('Êtes-vous sûr de vouloir vous déconnecter?')) {
+        localStorage.removeItem('isLoggedIn');
+        localStorage.removeItem('userEmail');
+        localStorage.removeItem('userRole');
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
+</body>
+</html>

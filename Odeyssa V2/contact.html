@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OdysseyIA - Contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+    .navbar {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: white;
+      text-decoration: none;
+    }
+    .logo span {
+      background: linear-gradient(45deg, #60a5fa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+    .contact-hero {
+      text-align: center;
+      padding: 4rem 2rem 2rem;
+      color: white;
+    }
+    .contact-hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      background: linear-gradient(45deg, #fff, #f0f9ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .contact-hero p {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+    }
+    .contact-content {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
+    .contact-form-section {
+      background: white;
+      padding: 3rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+    .form-header {
+      margin-bottom: 2rem;
+    }
+    .form-header h2 {
+      font-size: 2rem;
+      color: #1f2937;
+      margin-bottom: 0.5rem;
+    }
+    .form-header p {
+      color: #6b7280;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #374151;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    .submit-btn {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+    .submit-btn:hover {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+    }
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .info-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+    .info-item {
+      display: flex;
+      align-items: start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .info-item:last-child {
+      margin-bottom: 0;
+    }
+    .info-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .info-details h3 {
+      font-size: 1.1rem;
+      color: #1f2937;
+      margin-bottom: 0.25rem;
+    }
+    .info-details p {
+      color: #6b7280;
+      font-size: 0.95rem;
+    }
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .social-link {
+      width: 45px;
+      height: 45px;
+      background: #f3f4f6;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6b7280;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .social-link:hover {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      transform: translateY(-3px);
+    }
+    .faq-section {
+      background: white;
+      padding: 3rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      margin-bottom: 4rem;
+    }
+    .faq-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .faq-header h2 {
+      font-size: 2.5rem;
+      color: #1f2937;
+      margin-bottom: 0.5rem;
+    }
+    .faq-header p {
+      color: #6b7280;
+      font-size: 1.1rem;
+    }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+    .faq-item {
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .faq-item:hover {
+      border-color: #3b82f6;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    }
+    .faq-question {
+      padding: 1.5rem;
+      background: #f9fafb;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: #1f2937;
+    }
+    .faq-question:hover {
+      background: #f3f4f6;
+    }
+    .faq-arrow {
+      transition: transform 0.3s ease;
+    }
+    .faq-item.active .faq-arrow {
+      transform: rotate(180deg);
+    }
+    .faq-answer {
+      padding: 0 1.5rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .faq-item.active .faq-answer {
+      padding: 1.5rem;
+      max-height: 200px;
+    }
+    .map-section {
+      margin-bottom: 4rem;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      height: 400px;
+      background: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #6b7280;
+      font-size: 1.2rem;
+    }
+    .response-time {
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      display: inline-block;
+      margin-top: 1rem;
+    }
+    @media (max-width: 1024px) {
+      .contact-content {
+        grid-template-columns: 1fr;
+      }
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .contact-hero h1 {
+        font-size: 2rem;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .contact-form-section,
+      .info-card {
+        padding: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-content">
+      <div class="logo">Odyssey<span>IA</span></div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="accueil.html">Accueil</a></li>
+          <li><a href="recommandations.html">Recommandations</a></li>
+          <li><a href="reservation.html">Réservation</a></li>
+          <li><a href="collaboration.html">Collaboration</a></li>
+          <li><a href="profil.html">Profil</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+          <li><a href="admin.html" id="adminLink" style="display: none;">Admin</a></li>
+          <li><a href="#" onclick="logout()" id="logoutLink" style="display: none;">Déconnexion</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="contact-hero">
+    <h1>Contactez-nous</h1>
+    <p>Notre équipe est là pour répondre à toutes vos questions et vous accompagner dans vos projets de voyage</p>
+  </section>
+
+  <div class="container">
+    <div class="contact-content">
+      <div class="contact-form-section">
+        <div class="form-header">
+          <h2>Envoyez-nous un message</h2>
+          <p>Remplissez le formulaire ci-dessous et nous vous répondrons rapidement</p>
+        </div>
+        <form id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">Prénom *</label>
+              <input type="text" id="firstName" name="firstName" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Nom *</label>
+              <input type="text" id="lastName" name="lastName" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Téléphone</label>
+            <input type="tel" id="phone" name="phone">
+          </div>
+          <div class="form-group">
+            <label for="subject">Sujet *</label>
+            <select id="subject" name="subject" required>
+              <option value="">Sélectionnez un sujet</option>
+              <option value="general">Question générale</option>
+              <option value="technical">Support technique</option>
+              <option value="billing">Facturation</option>
+              <option value="partnership">Partenariat</option>
+              <option value="feedback">Feedback</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" required placeholder="Décrivez votre demande en détail..."></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Envoyer le message</button>
+          <div class="response-time">⏱️ Temps de réponse moyen : 24 heures</div>
+        </form>
+      </div>
+
+      <div class="contact-info">
+        <div class="info-card">
+          <div class="info-item">
+            <div class="info-icon">📧</div>
+            <div class="info-details">
+              <h3>Email</h3>
+              <p>contact@odysseyia.com</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">📱</div>
+            <div class="info-details">
+              <h3>Téléphone</h3>
+              <p>+33 1 23 45 67 89</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">📍</div>
+            <div class="info-details">
+              <h3>Adresse</h3>
+              <p>123 Avenue des Champs-Élysées<br>75008 Paris, France</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">🕐</div>
+            <div class="info-details">
+              <h3>Horaires</h3>
+              <p>Lun-Ven: 9h00 - 18h00<br>Sam: 10h00 - 16h00</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3 style="margin-bottom: 1rem;">Suivez-nous</h3>
+          <p style="color: #6b7280; margin-bottom: 1rem;">Restez connecté pour découvrir nos dernières nouveautés</p>
+          <div class="social-links">
+            <a href="#" class="social-link">f</a>
+            <a href="#" class="social-link">t</a>
+            <a href="#" class="social-link">in</a>
+            <a href="#" class="social-link">@</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-section">
+      <div class="faq-header">
+        <h2>Questions fréquentes</h2>
+        <p>Trouvez rapidement des réponses à vos questions</p>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            Comment fonctionne l'IA d'OdysseyIA?
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            Notre IA analyse vos préférences, votre historique de voyage et vos contraintes budgétaires pour vous proposer des destinations et itinéraires personnalisés. Elle apprend continuellement de vos choix pour affiner ses recommandations.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            Les réservations sont-elles sécurisées?
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            Oui, toutes les transactions sont sécurisées avec un cryptage SSL 256 bits. Nous travaillons avec des partenaires de confiance et ne stockons jamais vos informations bancaires sur nos serveurs.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            Puis-je annuler ma réservation?
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            Les conditions d'annulation dépendent du type de réservation et du prestataire. Vous pouvez consulter les conditions détaillées dans votre espace personnel ou nous contacter pour plus d'informations.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            Comment inviter des amis à collaborer?
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            Dans l'espace collaboration, créez un nouveau voyage et ajoutez les emails de vos amis. Ils recevront une invitation pour rejoindre votre groupe et participer à la planification.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            Qu'est-ce que l'abonnement Premium?
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            L'abonnement Premium offre des recommandations IA illimitées, la planification collaborative avancée, un support prioritaire 24/7 et des réductions exclusives sur les réservations.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            Comment devenir partenaire?
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            Si vous êtes un professionnel du tourisme, contactez-nous via le formulaire en sélectionnant "Partenariat" comme sujet. Notre équipe commerciale reviendra vers vous rapidement.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-section">
+      <p>🗺️ Carte interactive (Google Maps)</p>
+    </div>
+  </div>
+
+  <script>
+    // Gestion de la connexion
+    document.addEventListener('DOMContentLoaded', function() {
+      if (localStorage.getItem('isLoggedIn') === 'true') {
+        const adminLink = document.getElementById('adminLink');
+        const logoutLink = document.getElementById('logoutLink');
+        const userRole = localStorage.getItem('userRole');
+        
+        if (userRole === 'admin' && adminLink) {
+          adminLink.style.display = 'block';
+        }
+        if (logoutLink) {
+          logoutLink.style.display = 'block';
+        }
+      }
+    });
+
+    // Gestion du formulaire de contact
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const formData = {
+        firstName: document.getElementById('firstName').value,
+        lastName: document.getElementById('lastName').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        subject: document.getElementById('subject').value,
+        message: document.getElementById('message').value
+      };
+      
+      console.log('Envoi du formulaire:', formData);
+      
+      // Animation de succès
+      alert('Merci pour votre message! Nous vous répondrons dans les 24 heures.');
+      
+      // Réinitialiser le formulaire
+      this.reset();
+    });
+
+    // Gestion des FAQ
+    function toggleFAQ(element) {
+      const faqItem = element.parentElement;
+      const wasActive = faqItem.classList.contains('active');
+      
+      // Fermer toutes les FAQ
+      document.querySelectorAll('.faq-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      
+      // Ouvrir la FAQ cliquée si elle était fermée
+      if (!wasActive) {
+        faqItem.classList.add('active');
+      }
+    }
+
+    // Déconnexion
+    function logout() {
+      if (confirm('Êtes-vous sûr de vouloir vous déconnecter?')) {
+        localStorage.removeItem('isLoggedIn');
+        localStorage.removeItem('userEmail');
+        localStorage.removeItem('userRole');
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
+</body>
+</html>

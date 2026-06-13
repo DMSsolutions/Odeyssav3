@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OdysseyIA - Assistant IA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="js/auth-check.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      min-height: 100vh;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+    }
+    .navbar {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: white;
+      text-decoration: none;
+    }
+    .logo span {
+      background: linear-gradient(45deg, #60a5fa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+    .main-container {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 2rem;
+      height: calc(100vh - 120px);
+    }
+    .sidebar {
+      background: rgba(30, 41, 59, 0.5);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    .new-chat-btn {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 1.5rem;
+    }
+    .new-chat-btn:hover {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      transform: translateY(-2px);
+    }
+    .conversation-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex: 1;
+    }
+    .conversation-item {
+      padding: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+    }
+    .conversation-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+    .conversation-item.active {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: #3b82f6;
+    }
+    .conversation-title {
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+    .conversation-date {
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+    .chat-container {
+      background: rgba(30, 41, 59, 0.5);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .chat-header {
+      background: rgba(15, 23, 42, 0.5);
+      padding: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .chat-header h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(45deg, #60a5fa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .message {
+      display: flex;
+      gap: 1rem;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .message.user {
+      flex-direction: row-reverse;
+    }
+    .message-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .message.ai .message-avatar {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: white;
+    }
+    .message.user .message-avatar {
+      background: linear-gradient(135deg, #10b981, #34d399);
+      color: white;
+    }
+    .message-content {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      max-width: 70%;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .message.user .message-content {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: rgba(59, 130, 246, 0.3);
+    }
+    .message-text {
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+    .message-time {
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-top: 0.5rem;
+    }
+    .suggestion-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .suggestion-card {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .suggestion-card:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #3b82f6;
+      transform: translateY(-2px);
+    }
+    .suggestion-card h4 {
+      color: #60a5fa;
+      margin-bottom: 0.5rem;
+    }
+    .suggestion-card p {
+      font-size: 0.875rem;
+      color: #94a3b8;
+    }
+    .chat-input-container {
+      padding: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(15, 23, 42, 0.5);
+    }
+    .chat-input-wrapper {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    .chat-input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 1rem 1.5rem;
+      color: white;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    .chat-input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .chat-input::placeholder {
+      color: #64748b;
+    }
+    .send-btn {
+      padding: 1rem 1.5rem;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .send-btn:hover {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      transform: translateY(-2px);
+    }
+    .send-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .typing-indicator {
+      display: flex;
+      gap: 0.25rem;
+      padding: 0.5rem;
+    }
+    .typing-dot {
+      width: 8px;
+      height: 8px;
+      background: #3b82f6;
+      border-radius: 50%;
+      animation: typing 1.4s infinite;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typing {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+      30% { transform: translateY(-10px); opacity: 1; }
+    }
+    .welcome-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      text-align: center;
+      padding: 2rem;
+    }
+    .welcome-icon {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      margin-bottom: 2rem;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .welcome-title {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(45deg, #60a5fa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .welcome-subtitle {
+      color: #94a3b8;
+      margin-bottom: 2rem;
+    }
+    .example-prompts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      width: 100%;
+      max-width: 800px;
+    }
+    .example-prompt {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: left;
+    }
+    .example-prompt:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #3b82f6;
+      transform: translateY(-2px);
+    }
+    .example-prompt .icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    @media (max-width: 1024px) {
+      .main-container {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-content">
+      <a href="accueil.html" class="logo">Odyssey<span>IA</span></a>
+      <ul class="nav-links">
+        <li><a href="accueil.html">Accueil</a></li>
+        <li><a href="recommandations.html">Recommandations</a></li>
+        <li><a href="reservation.html">Réservation</a></li>
+        <li><a href="ia.html" class="active">IA Voyage</a></li>
+        <li><a href="collaboration.html">Collaboration</a></li>
+        <li><a href="profil.html">Profil</a></li>
+        <li><a href="admin.html" id="adminLink" style="display: none;">Admin</a></li>
+        <li><a href="#" onclick="logout()" id="logoutLink" style="display: none;">Déconnexion</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="main-container">
+    <aside class="sidebar">
+      <button class="new-chat-btn" onclick="newChat()">+ Nouvelle Conversation</button>
+      <div class="conversation-list" id="conversationList"></div>
+    </aside>
+
+    <main class="chat-container">
+      <div class="chat-header">
+        <h2>Assistant OdysseyIA</h2>
+        <p>Votre expert voyage personnalisé</p>
+      </div>
+
+      <div class="chat-messages" id="chatMessages"></div>
+
+      <div class="chat-input-container">
+        <form class="chat-input-wrapper" id="chatForm" onsubmit="handleFormSubmit(event)">
+          <input type="text" class="chat-input" id="chatInput" placeholder="Posez votre question sur le voyage..." autocomplete="off" />
+          <button type="submit" class="send-btn" id="sendBtn">
+            <span>Envoyer</span>
+            <span>→</span>
+          </button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let isTyping = false;
+    let conversationHistory = [];
+    let currentConversationId = null;
+
+    const savedConversations = [
+      {
+        id: 1,
+        title: "Weekend à Barcelone",
+        date: "Hier",
+        messages: [
+          { role: "user", content: "Bonjour, je veux un week-end à Barcelone pour 2 personnes en mai", time: "10:23" },
+          { role: "ai", content: "Parfait ! Mai est une excellente période pour visiter Barcelone. Voici mes recommandations :\n\n🏨 Hébergement : Optiez pour le **Hotel Arts Barcelona** (luxueux) ou **Generator Barcelona** (abordable et central).\n\n🍽️ Restaurants :\n- Tickets (tapas étoilé)\n- Can Majó (poissons frais)\n\n🎯 Activités :\n- Visite Sagrada Familia\n- Promenade Barceloneta\n- Parc Güell", time: "10:24" }
+        ]
+      },
+      {
+        id: 2,
+        title: "Destinations plage",
+        date: "Il y a 3 jours",
+        messages: [
+          { role: "user", content: "Quelles sont les meilleures destinations plage en juillet ?", time: "14:45" },
+          { role: "ai", content: "Pour juillet, évitez les tropiques (saison des pluies). Privilégiez :\n\n🇬🇷 Santorin : Magnifiques couchers de soleil\n🇪🇸 Maldives : Eaux cristallines\n🇹🇭 Phuket : Plages de rêve\n🇫🇷 Corse : Nature préservée", time: "14:47" }
+        ]
+      },
+      {
+        id: 3,
+        title: "Budget voyage Europe",
+        date: "Il y a 1 semaine",
+        messages: [
+          { role: "user", content: "Je veux faire un voyage en Europe avec 800€ par personne", time: "09:12" },
+          { role: "ai", content: "Avec 800€/p, vous pouvez visiter :\n\n🇵🇹 Lisbonne : Très abordable, 50€/nuit\n🇭🇺 Budapest : Thermes et architecture\n🇵🇱 Cracovie : Historique et bon marché\n🇧🇬 Bulgarie : Plages Black Sea\n\nPour chaque destination, je peux vous donner un itinéraire détaillé !", time: "09:15" }
+        ]
+      }
+    ];
+
+    function init() {
+      renderConversationList();
+      const adminLink = document.getElementById('adminLink');
+      const logoutLink = document.getElementById('logoutLink');
+      const userRole = localStorage.getItem('userRole');
+      if (userRole === 'admin' && adminLink) adminLink.style.display = 'block';
+      if (logoutLink) logoutLink.style.display = 'block';
+      newChat();
+    }
+
+    function renderConversationList() {
+      const list = document.getElementById('conversationList');
+      list.innerHTML = savedConversations.map(conv => `
+        <div class="conversation-item ${conv.id === currentConversationId ? 'active' : ''}" onclick="loadConversation(${conv.id})">
+          <div class="conversation-title">${conv.title}</div>
+          <div class="conversation-date">${conv.date}</div>
+        </div>
+      `).join('');
+    }
+
+    function loadConversation(id) {
+      const conv = savedConversations.find(c => c.id === id);
+      if (!conv) return;
+      
+      currentConversationId = id;
+      conversationHistory = [...conv.messages];
+      renderConversationList();
+      
+      const chatMessages = document.getElementById('chatMessages');
+      chatMessages.innerHTML = '';
+      conv.messages.forEach(msg => addMessage(msg.content, msg.role, null, msg.time));
+    }
+
+    function newChat() {
+      currentConversationId = null;
+      conversationHistory = [];
+      renderConversationList();
+      
+      const chatMessages = document.getElementById('chatMessages');
+      chatMessages.innerHTML = '';
+      chatMessages.appendChild(createWelcomeScreen());
+    }
+
+    function createWelcomeScreen() {
+      const welcomeDiv = document.createElement('div');
+      welcomeDiv.className = 'welcome-screen';
+      welcomeDiv.id = 'welcomeScreen';
+      welcomeDiv.innerHTML = `
+        <div class="welcome-icon">🤖</div>
+        <h3 class="welcome-title">Bonjour! Je suis votre assistant voyage</h3>
+        <p class="welcome-subtitle">Comment puis-je vous aider aujourd'hui?</p>
+        
+        <div class="example-prompts">
+          <div class="example-prompt" onclick="sendPrompt('Suggère-moi des destinations pour un voyage romantique')">
+            <div class="icon">💕</div>
+            <h4>Voyage romantique</h4>
+            <p>Destinations parfaites pour les couples</p>
+          </div>
+          <div class="example-prompt" onclick="sendPrompt('Quel est le meilleur moment pour visiter le Japon?')">
+            <div class="icon">🗾</div>
+            <h4>Meilleure période</h4>
+            <p>Quand partir au Japon</p>
+          </div>
+          <div class="example-prompt" onclick="sendPrompt('Aide-moi à planifier un voyage de 10 jours en Europe avec un budget de 1500€')">
+            <div class="icon">💰</div>
+            <h4>Budget voyage</h4>
+            <p>Planifier avec un budget défini</p>
+          </div>
+          <div class="example-prompt" onclick="sendPrompt('Quelles sont les meilleures activités familiales à faire à Paris?')">
+            <div class="icon">👨‍👩‍👧‍👦</div>
+            <h4>Voyage en famille</h4>
+            <p>Activités pour tous les âges</p>
+          </div>
+        </div>
+      `;
+      return welcomeDiv;
+    }
+
+    function sendPrompt(prompt) {
+      document.getElementById('chatInput').value = prompt;
+      processMessage(prompt);
+    }
+
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById('chatInput');
+      const message = input.value.trim();
+      if (message) {
+        processMessage(message);
+        input.value = '';
+      }
+    }
+
+    function processMessage(message) {
+      if (!message || isTyping) return;
+      
+      const welcomeScreen = document.getElementById('welcomeScreen');
+      if (welcomeScreen) welcomeScreen.remove();
+      
+      addMessage(message, 'user');
+      conversationHistory.push({ role: 'user', content: message });
+      
+      showTypingIndicator();
+      
+      setTimeout(() => {
+        removeTypingIndicator();
+        const aiResponse = generateAIResponse(message);
+        addMessage(aiResponse.text, 'ai', aiResponse.suggestions);
+        conversationHistory.push({ role: 'assistant', content: aiResponse.text });
+      }, 1500);
+    }
+
+    function addMessage(text, sender, suggestions = null, time = null) {
+      const chatMessages = document.getElementById('chatMessages');
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `message ${sender}`;
+      
+      const msgTime = time || new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+      
+      messageDiv.innerHTML = `
+        <div class="message-avatar">${sender === 'user' ? 'U' : 'IA'}</div>
+        <div class="message-content">
+          <div class="message-text">${text.replace(/\n/g, '<br>')}</div>
+          ${suggestions ? createSuggestionCards(suggestions) : ''}
+          <div class="message-time">${msgTime}</div>
+        </div>
+      `;
+      
+      chatMessages.appendChild(messageDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function createSuggestionCards(suggestions) {
+      let html = '<div class="suggestion-cards">';
+      suggestions.forEach(suggestion => {
+        html += `
+          <div class="suggestion-card" onclick="sendPrompt('${suggestion.prompt}')">
+            <h4>${suggestion.title}</h4>
+            <p>${suggestion.description}</p>
+          </div>
+        `;
+      });
+      html += '</div>';
+      return html;
+    }
+
+    function showTypingIndicator() {
+      isTyping = true;
+      const chatMessages = document.getElementById('chatMessages');
+      const typingDiv = document.createElement('div');
+      typingDiv.className = 'message ai';
+      typingDiv.id = 'typingIndicator';
+      typingDiv.innerHTML = `
+        <div class="message-avatar">IA</div>
+        <div class="message-content">
+          <div class="typing-indicator">
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+          </div>
+        </div>
+      `;
+      chatMessages.appendChild(typingDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+      isTyping = false;
+      const typingIndicator = document.getElementById('typingIndicator');
+      if (typingIndicator) typingIndicator.remove();
+    }
+
+    function generateAIResponse(message) {
+      const responses = {
+        romantique: {
+          text: "Pour un voyage romantique, je vous recommande ces destinations magnifiques :\n\n🇫🇷 **Paris** - La ville de l'amour avec ses cafés intimes et la Tour Eiffel illuminée\n🇮🇹 **Venise** - Gondoles et canaux pour des moments inoubliables\n🇬🇷 **Santorin** - Couchers de soleil spectaculaires et hôtels avec vue sur la mer\n🇲🇻 **Maldives** - Bungalows sur l'eau et plages paradisiaques\n\nChaque destination offre une ambiance unique pour célébrer votre amour. Souhaitez-vous plus de détails sur l'une d'elles?",
+          suggestions: [
+            { title: "Budget Maldives", description: "Estimation des coûts", prompt: "Quel budget prévoir pour les Maldives?" },
+            { title: "Meilleure période", description: "Quand partir?", prompt: "Quelle est la meilleure période pour Santorin?" }
+          ]
+        },
+        japon: {
+          text: "Le Japon offre des expériences uniques toute l'année! Voici les meilleures périodes :\n\n🌸 **Printemps (Mars-Mai)** - Saison des cerisiers en fleurs (sakura)\n🍁 **Automne (Oct-Nov)** - Feuillages colorés spectaculaires\n❄️ **Hiver (Déc-Fév)** - Neige à Hokkaido, sources chaudes\n☀️ **Été (Juin-Sept)** - Festivals mais climat humide\n\nJe recommande particulièrement le printemps pour une première visite. Les températures sont agréables et les sakura créent une atmosphère magique!",
+          suggestions: [
+            { title: "Itinéraire 2 semaines", description: "Circuit classique", prompt: "Suggère un itinéraire de 2 semaines au Japon" },
+            { title: "Budget Japon", description: "Coûts moyens", prompt: "Quel budget pour 2 semaines au Japon?" }
+          ]
+        },
+        dakar: {
+          text: "Dakar est une destination fascinante! Voici ce que vous ne devriez pas manquer :\n\n🏖️ **Plages** : Yoff, N'Gor, Toubab Dialaw\n🗿 **Culture** : Île de Gorée, Musée des civilisations noires\n🎵 **Nuit** : Boîtes de nuit avec ambiance sabar\n🍜 **Gastronomie** : Thiéboudienne, Yassa poulet\n\nC'est une ville vibrante et chaleureuse!",
+          suggestions: [
+            { title: "Meilleurs hôtels", description: "Où dormir?", prompt: "Quels sont les meilleurs hôtels à Dakar?" },
+            { title: "Excursions", description: "Autour de Dakar", prompt: "Quelles excursions faire depuis Dakar?" }
+          ]
+        },
+        europe: {
+          text: "L'Europe a tellement à offrir! Voici des destinations variées selon ce que vous cherchez :\n\n🏛️ **Culture et histoire** : Rome, Florence, Athènes\n🏔️ **Nature et montagne** : Suisse, Autriche, Norvège\n🏖️ **Plages et soleil** : Espagne, Italie, Grèce\n🍽️ **Gastronomie** : France, Italie, Belgique\n\nQuel type de voyage vous intéresse le plus?",
+          suggestions: [
+            { title: "Villes à visiter", description: "Europe culturelle", prompt: "Quelles sont les plus belles villes d'Europe à visiter?" },
+            { title: "Budget réduit", description: "Economiser", prompt: "Comment voyager en Europe avec un petit budget?" }
+          ]
+        },
+        thailande: {
+          text: "La Thaïlande est un pays incroyable avec :\n\n🏖️ **Plages paradisiaques** : Phuket, Krabi, Koh Phi Phi\n🛕 **Temples magnifiques** : Wat Phra Kaew à Bangkok, Chiang Mai\n🍜 **Gastronomie délicieuse** : Pad Thai, Tom Yum Goong, Massaman Curry\n👥 **Accueil chaleureux** : La gentillesse des Thaïs est légendaire\n\nLe meilleur moment pour y aller est de novembre à février !",
+          suggestions: [
+            { title: "Itinéraire 2 semaines", description: "Circuit complet", prompt: "Suggère un itinéraire de 2 semaines en Thaïlande" },
+            { title: "Meilleurs hôtels", description: "Bonnes adresses", prompt: "Quels hôtels recommandez-vous en Thaïlande?" }
+          ]
+        },
+        maroc: {
+          text: "Le Maroc est une destination enchanteresse ! Voici les lieux à ne pas manquer :\n\n🟦 **Marrakech** : Souks, palais et jardins\n🔵 **Chefchaouen** : Perle bleue du Rif\n🗿 **Fès** : Médina historique et mosquées\n🏜️ **Merzouga** : Dunes du désert du Sahara\n🍵 **Cuisine** : Couscous, tagine, thé à la menthe\n\nC'est un voyage inoubliable !",
+          suggestions: [
+            { title: "Meilleurs riads", description: "Où loger", prompt: "Quels sont les meilleurs riads à Marrakech?" },
+            { title: "Désert du Sahara", description: "Expérience unique", prompt: "Comment organiser un voyage dans le désert du Sahara?" }
+          ]
+        },
+        default: {
+          text: "Je suis là pour vous aider à planifier votre voyage parfait! Je peux vous conseiller sur :\n\n✈️ Les meilleures destinations selon vos goûts\n📅 Les périodes idéales pour voyager\n💰 L'estimation de budgets\n🏨 Les hébergements recommandés\n🎯 Les activités incontournables\n\nQue souhaitez-vous explorer?",
+          suggestions: [
+            { title: "Destinations tendance", description: "Les plus populaires", prompt: "Quelles sont les destinations tendance cette année?" },
+            { title: "Voyage économique", description: "Bons plans", prompt: "Comment voyager pas cher?" }
+          ]
+        }
+      };
+
+      const messageLower = message.toLowerCase();
+      if (messageLower.includes('romantique') || messageLower.includes('couple') || messageLower.includes('amoureux')) return responses.romantique;
+      if (messageLower.includes('japon') || messageLower.includes('tokyo') || messageLower.includes('kyoto')) return responses.japon;
+      if (messageLower.includes('dakar') || messageLower.includes('sénégal')) return responses.dakar;
+      if (messageLower.includes('europe')) return responses.europe;
+      if (messageLower.includes('thaïlande') || messageLower.includes('thailande')) return responses.thailande;
+      if (messageLower.includes('maroc')) return responses.maroc;
+      return responses.default;
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
